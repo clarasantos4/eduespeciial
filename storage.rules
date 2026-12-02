@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function perfil() {
+      return firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data;
+    }
+    function ehProfessor() { return signedIn() && perfil.tipo == 'professor'; }
+
+    match /alunos/{alunoUID}/foto {
+      allow read: if signedIn() && (
+        request.auth.uid == alunoUID ||
+        (ehProfessor() && alunoUID in perfil.alunoUIDs)
+      );
+      allow write: if signedIn() && request.auth.uid == alunoUID &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+  }
+}

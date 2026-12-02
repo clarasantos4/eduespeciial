@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade | EduEspecial</title>
+    <link rel="stylesheet" href="novo.css">
+    <link rel="stylesheet" href="cabecalho.css">
+</head>
+<body>
+    <header>
+        <div class="logo">⭐ <span>Edu<span>Especial</span></span></div>
+        <nav>
+            <a href="modelotcc.html">🏠 Início</a>
+            <a href="botão atividade.html" class="ativo">🧩 Atividades</a>
+            <a href="botao progresso.html">📊 Progresso</a>
+            <a href="botao profesor.html">👨‍🏫 Professor</a>
+        </nav>
+    </header>
+
+    <main class="area-atividade">
+        <a href="botão atividade.html" class="voltar">← Voltar para atividades</a>
+        <div id="acessoAluno" class="acesso-aluno"></div>
+        <section class="atividade-box" hidden>
+            <p id="materia" class="materia"></p>
+            <p class="rotulo-niveis">Dificuldade adaptativa</p>
+            <div id="niveis" class="niveis" aria-label="Nível atual da atividade"></div>
+            <p class="rating-aluno" aria-live="polite">
+                Seu rating: <strong id="display-rating">1000</strong>
+                <span id="nivel-adaptativo"></span>
+            </p>
+            <h1 id="pergunta">Carregando atividade...</h1>
+            <div id="opcoes" class="opcoes"></div>
+            <p id="resultado" class="resultado" aria-live="polite"></p>
+            <button id="proxima" class="botao" type="button" hidden>
+                <span class="texto-botao">Próxima atividade</span>
+                <span class="icone-botao" aria-hidden="true">→</span>
+            </button>
+        </section>
+    </main>
+
+    <script>
+        const atividades = {
+            matematica: {
+                materia: "🔢 Matemática",
+                niveis: {
+                    facil: [
+                        { pergunta: "Quanto é 5 + 3?", opcoes: ["7", "8", "10"], correta: "8" },
+                        { pergunta: "Quanto é 4 × 2?", opcoes: ["6", "8", "10"], correta: "8" },
+                        { pergunta: "Qual número vem depois do 19?", opcoes: ["18", "20", "21"], correta: "20" },
+                        { pergunta: "Quanto é 10 - 4?", opcoes: ["5", "6", "7"], correta: "6" },
+                        { pergunta: "Quanto é 3 × 5?", opcoes: ["8", "15", "18"], correta: "15" },
+                        { pergunta: "Qual é o maior número?", opcoes: ["12", "21", "18"], correta: "21" },
+                        { pergunta: "Quanto é 7 + 8?", opcoes: ["14", "15", "16"], correta: "15" },
+                        { pergunta: "Quanto é 20 - 7?", opcoes: ["12", "13", "14"], correta: "13" },
+                        { pergunta: "Quanto é 6 × 3?", opcoes: ["16", "18", "20"], correta: "18" },
+                        { pergunta: "Qual número completa: 2, 4, 6, __?", opcoes: ["7", "8", "9"], correta: "8" }
+                    ],
+                    medio: [
+                        { pergunta: "Se você tem R$ 5,00 e ganha R$ 2,00, quanto terá?", opcoes: ["R$ 6,00", "R$ 7,00", "R$ 8,00"], correta: "R$ 7,00" },
+                        { pergunta: "Qual moeda usamos no Brasil?", opcoes: ["Real", "Dólar", "Euro"], correta: "Real" },
+                        { pergunta: "Uma bola custa R$ 10,00. Quanto falta para pagar com R$ 6,00?", opcoes: ["R$ 2,00", "R$ 4,00", "R$ 5,00"], correta: "R$ 4,00" },
+                        { pergunta: "Qual atitude ajuda a economizar dinheiro?", opcoes: ["Planejar as compras", "Comprar sem pensar", "Desperdiçar"], correta: "Planejar as compras" },
+                        { pergunta: "Se algo custa R$ 8,00 e você paga R$ 10,00, qual é o troco?", opcoes: ["R$ 1,00", "R$ 2,00", "R$ 3,00"], correta: "R$ 2,00" },
+                        { pergunta: "Para que servem os impostos?", opcoes: ["Ajudar nos serviços públicos", "Comprar brinquedos", "Apagar escolas"], correta: "Ajudar nos serviços públicos" },
+                        { pergunta: "Qual é uma necessidade básica?", opcoes: ["Alimento", "Brinquedo", "Jogo"], correta: "Alimento" },
+                        { pergunta: "Quanto é R$ 3,00 + R$ 4,00?", opcoes: ["R$ 6,00", "R$ 7,00", "R$ 8,00"], correta: "R$ 7,00" },
+                        { pergunta: "Qual atitude é responsável ao comprar?", opcoes: ["Comparar preços", "Comprar tudo", "Jogar fora"], correta: "Comparar preços" },
+                        { pergunta: "A nota fiscal registra o quê?", opcoes: ["Uma compra", "Uma brincadeira", "Uma música"], correta: "Uma compra" }
+                    ],
+                    dificil: [
+                        { pergunta: "Qual figura tem três lados?", opcoes: ["Quadrado", "Triângulo", "Círculo"], correta: "Triângulo" },
+                        { pergunta: "Qual figura é redonda?", opcoes: ["Círculo", "Retângulo", "Triângulo"], correta: "Círculo" },
+                        { pergunta: "Quantos lados tem um quadrado?", opcoes: ["3", "4", "5"], correta: "4" },
+                        { pergunta: "Qual objeto lembra um cubo?", opcoes: ["Dado", "Bola", "Prato"], correta: "Dado" },
+                        { pergunta: "O que usamos para medir o comprimento?", opcoes: ["Régua", "Colher", "Copo"], correta: "Régua" },
+                        { pergunta: "Qual forma tem quatro lados iguais?", opcoes: ["Quadrado", "Círculo", "Cone"], correta: "Quadrado" },
+                        { pergunta: "O que está mais perto: a mão ou a casa?", opcoes: ["A mão", "A casa", "O céu"], correta: "A mão" },
+                        { pergunta: "Qual objeto tem forma parecida com uma esfera?", opcoes: ["Bola", "Livro", "Caixa"], correta: "Bola" },
+                        { pergunta: "Quantos cantos tem um retângulo?", opcoes: ["2", "4", "6"], correta: "4" },
+                        { pergunta: "Qual direção indica o lado oposto de cima?", opcoes: ["Baixo", "Direita", "Frente"], correta: "Baixo" }
+                    ]
+                }
+            },
+            portugues: {
+                materia: "📖 Alfabetização e Letramento Inicial",
+                niveis: {
+                    facil: [
+                        { pergunta: "Qual palavra começa com a letra B?", opcoes: ["Bola", "Gato", "Sapo"], correta: "Bola" },
+                        { pergunta: "Qual é a primeira letra da palavra CASA?", opcoes: ["C", "A", "S"], correta: "C" },
+                        { pergunta: "Qual palavra rima com PATO?", opcoes: ["Gato", "Mesa", "Bola"], correta: "Gato" },
+                        { pergunta: "Qual sílaba completa a palavra _LA?", opcoes: ["BO", "CA", "ME"], correta: "BO" },
+                        { pergunta: "Quantas sílabas tem a palavra BOLA?", opcoes: ["1", "2", "3"], correta: "2" },
+                        { pergunta: "Qual palavra representa um animal?", opcoes: ["Cachorro", "Janela", "Caderno"], correta: "Cachorro" },
+                        { pergunta: "Qual palavra está escrita corretamente?", opcoes: ["SAPO", "ZAPO", "SABO"], correta: "SAPO" },
+                        { pergunta: "Qual vogal aparece na palavra BONECA?", opcoes: ["E", "I", "U"], correta: "E" },
+                        { pergunta: "Qual palavra completa: O sol está ___?", opcoes: ["brilhando", "comer", "caderno"], correta: "brilhando" },
+                        { pergunta: "Qual palavra é um substantivo?", opcoes: ["Casa", "Correr", "Bonito"], correta: "Casa" }
+                    ],
+                    medio: [
+                        { pergunta: "Qual palavra começa com a letra M?", opcoes: ["Macaco", "Bola", "Sapo"], correta: "Macaco" },
+                        { pergunta: "Qual é a última letra da palavra SOL?", opcoes: ["S", "O", "L"], correta: "L" },
+                        { pergunta: "Qual palavra rima com SAPO?", opcoes: ["Pato", "Copo", "Mesa"], correta: "Copo" },
+                        { pergunta: "Qual sílaba completa a palavra CA__?", opcoes: ["SA", "BO", "TA"], correta: "SA" },
+                        { pergunta: "Quantas sílabas tem a palavra BONECA?", opcoes: ["2", "3", "4"], correta: "3" },
+                        { pergunta: "Qual palavra indica uma ação?", opcoes: ["Correr", "Janela", "Azul"], correta: "Correr" },
+                        { pergunta: "Qual palavra está escrita corretamente?", opcoes: ["JANELA", "GANELA", "JANELHA"], correta: "JANELA" },
+                        { pergunta: "Qual vogal começa a palavra ABELHA?", opcoes: ["A", "E", "O"], correta: "A" },
+                        { pergunta: "Qual palavra completa: A menina ___ o livro?", opcoes: ["leu", "mesa", "bonita"], correta: "leu" },
+                        { pergunta: "Qual palavra é um nome de lugar?", opcoes: ["Escola", "Cantar", "Feliz"], correta: "Escola" }
+                    ],
+                    dificil: [
+                        { pergunta: "Qual palavra começa com a letra P?", opcoes: ["Pipa", "Dado", "Lata"], correta: "Pipa" },
+                        { pergunta: "Qual é a primeira letra da palavra SAPO?", opcoes: ["S", "A", "P"], correta: "S" },
+                        { pergunta: "Qual palavra rima com BOLA?", opcoes: ["Cola", "Pato", "Fita"], correta: "Cola" },
+                        { pergunta: "Qual sílaba completa a palavra _TO?", opcoes: ["PA", "BO", "CA"], correta: "PA" },
+                        { pergunta: "Quantas sílabas tem a palavra GATO?", opcoes: ["1", "2", "3"], correta: "2" },
+                        { pergunta: "Qual palavra representa um alimento?", opcoes: ["Banana", "Cadeira", "Nadar"], correta: "Banana" },
+                        { pergunta: "Qual palavra está escrita corretamente?", opcoes: ["ESCOLA", "ISCOLA", "ESCOLA?"], correta: "ESCOLA" },
+                        { pergunta: "Qual vogal aparece na palavra PIPOCA?", opcoes: ["I", "E", "U"], correta: "I" },
+                        { pergunta: "Qual palavra completa: O menino está ___?", opcoes: ["feliz", "caderno", "comer"], correta: "feliz" },
+                        { pergunta: "Qual palavra é um objeto?", opcoes: ["Lápis", "Correr", "Bonito"], correta: "Lápis" }
+                    ]
+                }
+            },
+            ciencias: {
+                materia: "🔬 Ciências",
+                niveis: {
+                    facil: [
+                        { pergunta: "Qual destes é um ser vivo?", opcoes: ["Cachorro", "Pedra", "Copo"], correta: "Cachorro" },
+                        { pergunta: "O que as plantas precisam para crescer?", opcoes: ["Água e luz", "Plástico", "Fumaça"], correta: "Água e luz" },
+                        { pergunta: "Qual animal nasce de um ovo?", opcoes: ["Galinha", "Cachorro", "Gato"], correta: "Galinha" },
+                        { pergunta: "Onde vivem os peixes?", opcoes: ["Na água", "Na areia", "Nas árvores"], correta: "Na água" },
+                        { pergunta: "Qual parte da planta fica geralmente no solo?", opcoes: ["Raiz", "Flor", "Fruto"], correta: "Raiz" },
+                        { pergunta: "Qual animal é doméstico?", opcoes: ["Gato", "Leão", "Tubarão"], correta: "Gato" },
+                        { pergunta: "O que as abelhas produzem?", opcoes: ["Mel", "Leite", "Pão"], correta: "Mel" },
+                        { pergunta: "Qual ser vivo pode voar?", opcoes: ["Pássaro", "Peixe", "Cobra"], correta: "Pássaro" },
+                        { pergunta: "As árvores fazem parte de qual ambiente?", opcoes: ["Natureza", "Cozinha", "Sala"], correta: "Natureza" },
+                        { pergunta: "O que é necessário para cuidar de um animal?", opcoes: ["Alimento e carinho", "Deixá-lo sem água", "Assustá-lo"], correta: "Alimento e carinho" }
+                    ],
+                    medio: [
+                        { pergunta: "Qual órgão usamos para respirar?", opcoes: ["Pulmão", "Coração", "Estômago"], correta: "Pulmão" },
+                        { pergunta: "Qual parte do corpo usamos para enxergar?", opcoes: ["Olhos", "Ouvidos", "Pés"], correta: "Olhos" },
+                        { pergunta: "Qual parte do corpo usamos para ouvir?", opcoes: ["Ouvidos", "Mãos", "Joelhos"], correta: "Ouvidos" },
+                        { pergunta: "O que devemos fazer antes das refeições?", opcoes: ["Lavar as mãos", "Sujar as mãos", "Correr"], correta: "Lavar as mãos" },
+                        { pergunta: "Qual alimento faz parte de uma alimentação saudável?", opcoes: ["Fruta", "Somente doces", "Refrigerante"], correta: "Fruta" },
+                        { pergunta: "Para que usamos os dentes?", opcoes: ["Mastigar", "Caminhar", "Respirar"], correta: "Mastigar" },
+                        { pergunta: "O que ajuda a manter o corpo saudável?", opcoes: ["Dormir bem", "Nunca beber água", "Ficar sempre parado"], correta: "Dormir bem" },
+                        { pergunta: "Qual sentido usamos para sentir cheiros?", opcoes: ["Olfato", "Visão", "Audição"], correta: "Olfato" },
+                        { pergunta: "Por que bebemos água?", opcoes: ["Para hidratar o corpo", "Para sujar o corpo", "Para não respirar"], correta: "Para hidratar o corpo" },
+                        { pergunta: "Qual profissional ajuda a cuidar dos dentes?", opcoes: ["Dentista", "Padeiro", "Motorista"], correta: "Dentista" }
+                    ],
+                    dificil: [
+                        { pergunta: "Qual atitude ajuda a cuidar do ambiente?", opcoes: ["Reciclar", "Jogar lixo no chão", "Desperdiçar água"], correta: "Reciclar" },
+                        { pergunta: "Onde vivemos?", opcoes: ["Planeta Terra", "Planeta Marte", "Na Lua"], correta: "Planeta Terra" },
+                        { pergunta: "O que vemos no céu durante o dia?", opcoes: ["Sol", "Peixe", "Árvore"], correta: "Sol" },
+                        { pergunta: "O que aparece no céu à noite?", opcoes: ["Lua", "Arco-íris sempre", "Semáforo"], correta: "Lua" },
+                        { pergunta: "Qual astro ilumina a Terra?", opcoes: ["Sol", "Lua", "Nuvem"], correta: "Sol" },
+                        { pergunta: "O que devemos fazer com a torneira?", opcoes: ["Fechar após usar", "Deixar aberta", "Quebrar"], correta: "Fechar após usar" },
+                        { pergunta: "Qual é uma fonte de energia?", opcoes: ["Sol", "Lixo no chão", "Cadeira"], correta: "Sol" },
+                        { pergunta: "O ar limpo é importante para quê?", opcoes: ["Respirar", "Pintar", "Dormir no chão"], correta: "Respirar" },
+                        { pergunta: "Qual objeto pode ser reciclado?", opcoes: ["Garrafa plástica", "Fumaça", "Luz do Sol"], correta: "Garrafa plástica" },
+                        { pergunta: "Como podemos cuidar do planeta?", opcoes: ["Cuidar da natureza", "Poluir os rios", "Cortar todas as árvores"], correta: "Cuidar da natureza" }
+                    ]
+                }
+            },
+            geografia: {
+                materia: "🌎 Geografia",
+                niveis: {
+                    facil: [
+                        { pergunta: "Qual é uma paisagem natural?", opcoes: ["Floresta", "Prédio", "Ponte"], correta: "Floresta" },
+                        { pergunta: "Qual é uma paisagem cultural?", opcoes: ["Rua asfaltada", "Montanha", "Rio"], correta: "Rua asfaltada" },
+                        { pergunta: "O que faz parte da natureza?", opcoes: ["Cachoeira", "Shopping", "Casa"], correta: "Cachoeira" },
+                        { pergunta: "Quem transforma a paisagem?", opcoes: ["As pessoas", "As pedras apenas", "As nuvens apenas"], correta: "As pessoas" },
+                        { pergunta: "Qual elemento foi construído pelas pessoas?", opcoes: ["Escola", "Lago", "Floresta"], correta: "Escola" },
+                        { pergunta: "Qual paisagem tem árvores e animais?", opcoes: ["Natural", "Cultural", "Industrial"], correta: "Natural" },
+                        { pergunta: "Qual paisagem tem casas e ruas?", opcoes: ["Cultural", "Natural", "Selvagem"], correta: "Cultural" },
+                        { pergunta: "O que podemos encontrar em uma praia natural?", opcoes: ["Areia", "Semáforo", "Elevador"], correta: "Areia" },
+                        { pergunta: "Uma praça é uma paisagem principalmente...", opcoes: ["Cultural", "Submarina", "Deserta"], correta: "Cultural" },
+                        { pergunta: "Por que devemos preservar paisagens naturais?", opcoes: ["Para cuidar da vida", "Para sujar os rios", "Para destruir as árvores"], correta: "Para cuidar da vida" }
+                    ],
+                    medio: [
+                        { pergunta: "Para que serve um mapa?", opcoes: ["Representar lugares", "Preparar comida", "Medir a chuva"], correta: "Representar lugares" },
+                        { pergunta: "Onde fica o Sol quando nasce?", opcoes: ["Leste", "Oeste", "Sul"], correta: "Leste" },
+                        { pergunta: "Qual direção é oposta ao Norte?", opcoes: ["Sul", "Leste", "Oeste"], correta: "Sul" },
+                        { pergunta: "O que indica os lugares em um mapa?", opcoes: ["Legenda", "Caderno", "Janela"], correta: "Legenda" },
+                        { pergunta: "Qual instrumento ajuda a encontrar direções?", opcoes: ["Bússola", "Colher", "Tesoura"], correta: "Bússola" },
+                        { pergunta: "O que mostra o caminho entre dois lugares?", opcoes: ["Mapa", "Prato", "Brinquedo"], correta: "Mapa" },
+                        { pergunta: "Se a escola fica à direita, onde ela está?", opcoes: ["À direita", "Abaixo", "Atrás sempre"], correta: "À direita" },
+                        { pergunta: "Qual desenho pode representar uma rua?", opcoes: ["Linha no mapa", "Círculo de água", "Nuvem"], correta: "Linha no mapa" },
+                        { pergunta: "Para que serve o título de um mapa?", opcoes: ["Mostrar o assunto", "Apagar o mapa", "Colorir o céu"], correta: "Mostrar o assunto" },
+                        { pergunta: "Qual posição indica que algo está acima?", opcoes: ["Em cima", "Embaixo", "Longe"], correta: "Em cima" }
+                    ],
+                    dificil: [
+                        { pergunta: "Onde encontramos muitos prédios e lojas?", opcoes: ["Espaço urbano", "Espaço rural", "Floresta"], correta: "Espaço urbano" },
+                        { pergunta: "Onde são comuns plantações e fazendas?", opcoes: ["Espaço rural", "Centro urbano", "Shopping"], correta: "Espaço rural" },
+                        { pergunta: "Qual lugar é comum na cidade?", opcoes: ["Avenida", "Pastagem", "Plantação"], correta: "Avenida" },
+                        { pergunta: "Qual atividade é comum no campo?", opcoes: ["Agricultura", "Trânsito intenso", "Cinema"], correta: "Agricultura" },
+                        { pergunta: "Onde circulam muitos ônibus?", opcoes: ["Cidade", "Fazenda", "Mata fechada"], correta: "Cidade" },
+                        { pergunta: "O que podemos encontrar em uma fazenda?", opcoes: ["Animais", "Metrô", "Semáforo sempre"], correta: "Animais" },
+                        { pergunta: "Qual espaço costuma ter mais áreas verdes?", opcoes: ["Rural", "Centro da cidade", "Avenida movimentada"], correta: "Rural" },
+                        { pergunta: "Qual profissional pode trabalhar no campo?", opcoes: ["Agricultor", "Piloto de metrô", "Caixa de cinema"], correta: "Agricultor" },
+                        { pergunta: "O que liga bairros e lugares?", opcoes: ["Ruas", "Nuvens", "Rios somente"], correta: "Ruas" },
+                        { pergunta: "A cidade e o campo são exemplos de quê?", opcoes: ["Espaços geográficos", "Planetas", "Animais"], correta: "Espaços geográficos" }
+                    ],
+                    dificilExtra: [
+                        { pergunta: "Qual é uma fonte de água?", opcoes: ["Rio", "Prédio", "Asfalto"], correta: "Rio" },
+                        { pergunta: "Como está o tempo quando chove?", opcoes: ["Chuvoso", "Seco", "Ensolarado sempre"], correta: "Chuvoso" },
+                        { pergunta: "O que devemos fazer para economizar água?", opcoes: ["Fechar a torneira", "Deixar a torneira aberta", "Desperdiçar água"], correta: "Fechar a torneira" },
+                        { pergunta: "Qual tempo tem muito sol?", opcoes: ["Ensolarado", "Chuvoso", "Nevado"], correta: "Ensolarado" },
+                        { pergunta: "Onde podemos encontrar água doce?", opcoes: ["Rios e lagos", "Asfalto", "Telhado"], correta: "Rios e lagos" },
+                        { pergunta: "O clima é observado durante...", opcoes: ["Muito tempo", "Um segundo apenas", "Uma brincadeira"], correta: "Muito tempo" },
+                        { pergunta: "Qual elemento aparece em um dia nublado?", opcoes: ["Nuvens", "Areia da praia somente", "Prédios novos"], correta: "Nuvens" },
+                        { pergunta: "Por que a água é importante?", opcoes: ["Para a vida", "Para sujar o ambiente", "Para quebrar objetos"], correta: "Para a vida" },
+                        { pergunta: "O que pode poluir um rio?", opcoes: ["Lixo", "Água limpa", "Peixes saudáveis"], correta: "Lixo" },
+                        { pergunta: "Qual estação costuma ser mais quente?", opcoes: ["Verão", "Inverno", "Outono"], correta: "Verão" }
+                    ]
+                }
+            },
+            raciocinio: {
+                materia: "🧠 Raciocínio",
+                niveis: {
+                    facil: [
+                        { pergunta: "Qual forma combina com um triângulo?", opcoes: ["Outra forma triangular", "Um círculo", "Uma linha"], correta: "Outra forma triangular" },
+                        { pergunta: "Qual peça do Tangram tem quatro lados iguais?", opcoes: ["Quadrado", "Triângulo", "Círculo"], correta: "Quadrado" },
+                        { pergunta: "Qual figura tem três lados?", opcoes: ["Triângulo", "Retângulo", "Círculo"], correta: "Triângulo" },
+                        { pergunta: "Qual forma pode ser usada para fazer uma casinha no Tangram?", opcoes: ["Triângulo", "Círculo", "Oval"], correta: "Triângulo" },
+                        { pergunta: "Qual peça é redonda?", opcoes: ["Círculo", "Quadrado", "Triângulo"], correta: "Círculo" },
+                        { pergunta: "Qual forma tem quatro lados?", opcoes: ["Quadrado", "Triângulo", "Círculo"], correta: "Quadrado" },
+                        { pergunta: "Qual figura é igual a esta: ▲?", opcoes: ["▲", "●", "■"], correta: "▲" },
+                        { pergunta: "Qual peça tem uma ponta?", opcoes: ["Triângulo", "Quadrado", "Círculo"], correta: "Triângulo" },
+                        { pergunta: "Para montar uma figura, devemos juntar as peças...", opcoes: ["Com atenção", "Sem olhar", "Jogando fora"], correta: "Com atenção" },
+                        { pergunta: "Qual forma não tem cantos?", opcoes: ["Círculo", "Quadrado", "Triângulo"], correta: "Círculo" }
+                    ],
+                    medio: [
+                        { pergunta: "Qual figura completa: 🔴 🔵 🔴 🔵 __?", opcoes: ["🔴", "🔵", "🟡"], correta: "🔴" },
+                        { pergunta: "Qual figura completa: ⭐ ❤️ ⭐ ❤️ __?", opcoes: ["⭐", "❤️", "🔵"], correta: "⭐" },
+                        { pergunta: "Qual número completa: 2, 4, 6, __?", opcoes: ["7", "8", "9"], correta: "8" },
+                        { pergunta: "Qual cor vem depois: 🟢 🟢 🟡 🟢 🟢 🟡 __?", opcoes: ["🟢", "🟡", "🔴"], correta: "🟢" },
+                        { pergunta: "Qual sequência está em ordem crescente?", opcoes: ["1, 2, 3", "3, 2, 1", "2, 1, 3"], correta: "1, 2, 3" },
+                        { pergunta: "Complete: 🍎 🍌 🍎 🍌 __?", opcoes: ["🍎", "🍌", "🍊"], correta: "🍎" },
+                        { pergunta: "O que vem depois de pequeno, médio?", opcoes: ["Grande", "Pequeno", "Igual"], correta: "Grande" },
+                        { pergunta: "Qual padrão se repete: ▲ ■ ▲ ■ __?", opcoes: ["▲", "■", "●"], correta: "▲" },
+                        { pergunta: "Qual número falta: 5, 10, 15, __?", opcoes: ["18", "20", "25"], correta: "20" },
+                        { pergunta: "Qual sequência tem formas alternadas?", opcoes: ["🔵 🟡 🔵 🟡", "🔵 🔵 🟡 🟡", "🟡 🟡 🟡 🔵"], correta: "🔵 🟡 🔵 🟡" }
+                    ],
+                    dificil: [
+                        { pergunta: "No Sudoku 3x3, qual fruta falta? 🍎 🍌 🍊 / 🍌 🍊 🍎 / 🍊 🍎 __", opcoes: ["🍌", "🍎", "🍊"], correta: "🍌" },
+                        { pergunta: "No Sudoku, cada linha deve ter frutas...", opcoes: ["Sem repetir", "Todas iguais", "Só uma fruta"], correta: "Sem repetir" },
+                        { pergunta: "Complete: 🔴 🔵 🟡 / 🔵 🟡 🔴 / 🟡 🔴 __", opcoes: ["🔵", "🔴", "🟡"], correta: "🔵" },
+                        { pergunta: "Qual cor falta na linha: 🟢 🟡 __?", opcoes: ["🔴", "🟢", "🟡"], correta: "🔴" },
+                        { pergunta: "No Sudoku visual, podemos usar...", opcoes: ["Cores e frutas", "Somente letras", "Somente contas"], correta: "Cores e frutas" },
+                        { pergunta: "Complete a coluna: 🍎 / 🍌 / __", opcoes: ["🍊", "🍎", "🍌"], correta: "🍊" },
+                        { pergunta: "Qual símbolo completa: ⭐ ❤️ __ / ❤️ __ ⭐ / __ ⭐ ❤️?", opcoes: ["⭐", "❤️", "🔵"], correta: "⭐" },
+                        { pergunta: "Em uma grade 3x3, quantos espaços há?", opcoes: ["9", "6", "3"], correta: "9" },
+                        { pergunta: "Qual regra ajuda a resolver o Sudoku?", opcoes: ["Não repetir na linha", "Repetir tudo", "Apagar a grade"], correta: "Não repetir na linha" },
+                        { pergunta: "Qual fruta completa: 🍎 🍌 🍊 / 🍌 🍊 🍎 / 🍊 🍎 __?", opcoes: ["🍌", "🍊", "🍎"], correta: "🍌" }
+                    ],
+                    dificilExtra: [
+                        { pergunta: "Qual objeto é maior?", opcoes: ["Uma bola grande", "Uma bola pequena", "Uma bolinha"], correta: "Uma bola grande" },
+                        { pergunta: "Qual objeto é diferente?", opcoes: ["🍎", "🍎", "🚗"], correta: "🚗" },
+                        { pergunta: "Se Ana tem 2 blocos e ganha 1, quantos tem?", opcoes: ["2", "3", "4"], correta: "3" },
+                        { pergunta: "Qual vem primeiro ao organizar: manhã ou noite?", opcoes: ["Manhã", "Noite", "Os dois juntos"], correta: "Manhã" },
+                        { pergunta: "Qual objeto serve para guardar lápis?", opcoes: ["Estojo", "Prato", "Sapato"], correta: "Estojo" },
+                        { pergunta: "Qual grupo tem mais objetos: 🍎 🍎 ou 🍎 🍎 🍎?", opcoes: ["O segundo", "O primeiro", "São iguais"], correta: "O segundo" },
+                        { pergunta: "Se há 4 peças e tiramos 1, quantas ficam?", opcoes: ["2", "3", "4"], correta: "3" },
+                        { pergunta: "Qual ação resolve um quebra-cabeça?", opcoes: ["Observar as peças", "Misturar sem olhar", "Esconder as peças"], correta: "Observar as peças" },
+                        { pergunta: "Qual caminho é mais curto?", opcoes: ["O caminho com menos passos", "O caminho mais longo", "Qualquer caminho"], correta: "O caminho com menos passos" },
+                        { pergunta: "O que usamos para pensar e resolver desafios?", opcoes: ["Atenção", "Descuido", "Pressa"], correta: "Atenção" }
+                    ]
+                }
+            },
+            criatividade: {
+                materia: "🎨 Criatividade",
+                niveis: {
+                    facil: [
+                        { pergunta: "Qual cor aparece ao misturar azul e amarelo?", opcoes: ["Verde", "Roxo", "Laranja"], correta: "Verde" },
+                        { pergunta: "Qual material pode ser usado para pintar?", opcoes: ["Tinta", "Pedra pesada", "Água no chão"], correta: "Tinta" },
+                        { pergunta: "Qual forma você pode desenhar?", opcoes: ["Círculo", "Somente uma linha", "Nenhuma forma"], correta: "Círculo" },
+                        { pergunta: "Qual cor transmite alegria para muitas pessoas?", opcoes: ["Amarelo", "Cinza escuro", "Preto sempre"], correta: "Amarelo" },
+                        { pergunta: "O que podemos criar com massinha?", opcoes: ["Uma figura", "Somente água", "Um som"], correta: "Uma figura" },
+                        { pergunta: "Qual material pode fazer colagem?", opcoes: ["Papel colorido", "Fumaça", "Água"], correta: "Papel colorido" },
+                        { pergunta: "O que podemos fazer com um desenho?", opcoes: ["Contar uma ideia", "Apagar todas as ideias", "Ficar sem imaginar"], correta: "Contar uma ideia" },
+                        { pergunta: "Qual ferramenta ajuda a desenhar?", opcoes: ["Lápis de cor", "Colher de sopa", "Sapato"], correta: "Lápis de cor" },
+                        { pergunta: "Qual cor aparece ao misturar vermelho e amarelo?", opcoes: ["Laranja", "Verde", "Azul"], correta: "Laranja" },
+                        { pergunta: "Na arte, podemos usar cores e formas para...", opcoes: ["Expressar ideias", "Ficar sem criar", "Esconder materiais"], correta: "Expressar ideias" }
+                    ],
+                    medio: [
+                        { pergunta: "O que uma história pode ter?", opcoes: ["Personagens", "Somente números", "Nenhum acontecimento"], correta: "Personagens" },
+                        { pergunta: "Quem pode ser personagem de uma história?", opcoes: ["Um animal", "Somente uma pedra", "Nenhuma pessoa"], correta: "Um animal" },
+                        { pergunta: "Onde uma história pode acontecer?", opcoes: ["Em uma floresta", "Em lugar nenhum", "Somente no silêncio"], correta: "Em uma floresta" },
+                        { pergunta: "Qual começo combina com uma história?", opcoes: ["Era uma vez", "Fim e acabou", "Sem começo"], correta: "Era uma vez" },
+                        { pergunta: "O que podemos inventar?", opcoes: ["Um final diferente", "Apenas uma resposta", "Nada novo"], correta: "Um final diferente" },
+                        { pergunta: "Se o personagem está feliz, como ele pode estar?", opcoes: ["Sorrindo", "Chorando de tristeza", "Dormindo sempre"], correta: "Sorrindo" },
+                        { pergunta: "Qual objeto pode aparecer em uma aventura?", opcoes: ["Mapa", "Nada", "Somente silêncio"], correta: "Mapa" },
+                        { pergunta: "O que ajuda a imaginar uma cena?", opcoes: ["Desenhar", "Fechar todas as ideias", "Apagar a história"], correta: "Desenhar" },
+                        { pergunta: "Uma história pode ser contada com...", opcoes: ["Palavras e imagens", "Somente números", "Nenhuma expressão"], correta: "Palavras e imagens" },
+                        { pergunta: "Qual final é possível em uma história?", opcoes: ["Feliz", "Impossível sempre", "Sem personagens"], correta: "Feliz" }
+                    ],
+                    dificil: [
+                        { pergunta: "Qual objeto pode produzir som?", opcoes: ["Tambor", "Caderno fechado", "Almofada parada"], correta: "Tambor" },
+                        { pergunta: "Qual movimento podemos fazer ao ouvir música?", opcoes: ["Balançar o corpo", "Ficar sem respirar", "Quebrar objetos"], correta: "Balançar o corpo" },
+                        { pergunta: "Qual som é mais forte?", opcoes: ["Bater no tambor", "Sussurro", "Silêncio"], correta: "Bater no tambor" },
+                        { pergunta: "Qual som é mais suave?", opcoes: ["Sussurro", "Trovão", "Buzina"], correta: "Sussurro" },
+                        { pergunta: "Qual instrumento tem teclas?", opcoes: ["Piano", "Tambor", "Chocalho"], correta: "Piano" },
+                        { pergunta: "O que podemos usar para criar ritmo?", opcoes: ["Palmas", "Uma parede parada", "Um papel sem tocar"], correta: "Palmas" },
+                        { pergunta: "Qual movimento é seguro para dançar?", opcoes: ["Balançar os braços", "Empurrar alguém", "Correr contra a parede"], correta: "Balançar os braços" },
+                        { pergunta: "Podemos criar música com a voz?", opcoes: ["Sim", "Nunca", "Somente dormindo"], correta: "Sim" },
+                        { pergunta: "Qual objeto pode ser um chocalho?", opcoes: ["Pote com grãos bem fechado", "Vidro quebrado", "Tesoura aberta"], correta: "Pote com grãos bem fechado" },
+                        { pergunta: "O que devemos respeitar durante uma atividade musical?", opcoes: ["O espaço do colega", "Empurrões", "Barulho no ouvido do colega"], correta: "O espaço do colega" }
+                    ],
+                    dificilExtra: [
+                        { pergunta: "Qual cor pode representar alegria?", opcoes: ["Amarelo", "Cinza", "Preto"], correta: "Amarelo" },
+                        { pergunta: "Como podemos mostrar que estamos felizes?", opcoes: ["Sorrindo", "Machucando alguém", "Escondendo tudo"], correta: "Sorrindo" },
+                        { pergunta: "O que podemos fazer quando estamos tristes?", opcoes: ["Conversar com alguém", "Guardar tudo sozinho", "Quebrar objetos"], correta: "Conversar com alguém" },
+                        { pergunta: "Qual rosto mostra surpresa?", opcoes: ["Boca aberta", "Olhos fechados sempre", "Rosto sem expressão"], correta: "Boca aberta" },
+                        { pergunta: "O que podemos criar juntos?", opcoes: ["Um desenho coletivo", "Uma briga", "Um problema"], correta: "Um desenho coletivo" },
+                        { pergunta: "Qual atitude ajuda um colega a criar?", opcoes: ["Escutar e incentivar", "Rir da ideia", "Impedir a participação"], correta: "Escutar e incentivar" },
+                        { pergunta: "Existe apenas uma forma correta de desenhar?", opcoes: ["Não, cada pessoa pode criar", "Sim, sempre", "Somente uma cor pode ser usada"], correta: "Não, cada pessoa pode criar" },
+                        { pergunta: "O que podemos usar para expressar uma emoção?", opcoes: ["Desenho, fala ou movimento", "Somente silêncio", "Nada"], correta: "Desenho, fala ou movimento" },
+                        { pergunta: "Quando uma ideia não dá certo, podemos...", opcoes: ["Tentar de outro jeito", "Desistir sempre", "Culpar alguém"], correta: "Tentar de outro jeito" },
+                        { pergunta: "Criar pode ajudar a desenvolver...", opcoes: ["Imaginação e confiança", "Medo de participar", "Desinteresse"], correta: "Imaginação e confiança" }
+                    ]
+                }
+            },
+            filosofia: {
+                materia: "💭 Filosofia",
+                niveis: {
+                    facil: [
+                        { pergunta: "O que a Filosofia nos ajuda a fazer?", opcoes: ["Refletir e fazer perguntas", "Decorar sem compreender", "Evitar conversar"], correta: "Refletir e fazer perguntas" },
+                        { pergunta: "Qual pergunta convida a uma reflexão filosófica?", opcoes: ["O que significa viver bem?", "Que horas são?", "Qual é a cor desta cadeira?"], correta: "O que significa viver bem?" },
+                        { pergunta: "Ao ouvir uma ideia diferente da sua, o que é importante fazer?", opcoes: ["Escutar e pensar sobre os motivos", "Interromper a pessoa", "Dizer que ela está errada sem ouvir"], correta: "Escutar e pensar sobre os motivos" },
+                        { pergunta: "Por que fazemos perguntas?", opcoes: ["Para buscar compreensão", "Para impedir o diálogo", "Para evitar aprender"], correta: "Para buscar compreensão" },
+                        { pergunta: "Qual atitude combina com um diálogo respeitoso?", opcoes: ["Ouvir antes de responder", "Falar mais alto para vencer", "Ignorar todas as opiniões"], correta: "Ouvir antes de responder" }
+                    ],
+                    medio: [
+                        { pergunta: "Para que serve um argumento?", opcoes: ["Apresentar razões para apoiar uma ideia", "Repetir uma frase sem explicação", "Mudar de assunto"], correta: "Apresentar razões para apoiar uma ideia" },
+                        { pergunta: "Qual opção é uma opinião?", opcoes: ["A leitura é a melhor forma de aprender", "O livro tem 120 páginas", "A aula começou às oito horas"], correta: "A leitura é a melhor forma de aprender" },
+                        { pergunta: "O que a ética investiga?", opcoes: ["Como nossas ações afetam o que é justo e bom", "Como calcular a distância entre cidades", "Como classificar os planetas"], correta: "Como nossas ações afetam o que é justo e bom" },
+                        { pergunta: "Diante de opiniões diferentes, qual atitude ajuda a pensar criticamente?", opcoes: ["Comparar as razões apresentadas", "Escolher a opinião mais popular", "Recusar qualquer conversa"], correta: "Comparar as razões apresentadas" },
+                        { pergunta: "O que diferencia uma afirmação bem justificada de um palpite?", opcoes: ["Ela apresenta razões ou evidências", "Ela é dita com mais volume", "Ela é repetida muitas vezes"], correta: "Ela apresenta razões ou evidências" }
+                    ],
+                    dificil: [
+                        { pergunta: "A frase 'muitas pessoas acreditam nisso, então é verdade' tem qual problema?", opcoes: ["Popularidade não é, por si só, uma prova", "Toda opinião popular é falsa", "Uma ideia nunca pode ser investigada"], correta: "Popularidade não é, por si só, uma prova" },
+                        { pergunta: "Ao analisar um dilema ético, o que ajuda a avaliar melhor a situação?", opcoes: ["Considerar princípios, consequências e pessoas afetadas", "Escolher sem ouvir ninguém", "Ignorar os efeitos da decisão"], correta: "Considerar princípios, consequências e pessoas afetadas" },
+                        { pergunta: "O que é pensamento crítico?", opcoes: ["Examinar ideias, razões e evidências antes de concluir", "Discordar de tudo automaticamente", "Aceitar a primeira explicação encontrada"], correta: "Examinar ideias, razões e evidências antes de concluir" },
+                        { pergunta: "Se uma conclusão não decorre das razões apresentadas, o argumento está...", opcoes: ["Fraco ou incompleto", "Comprovado pela repetição", "Correto por ser longo"], correta: "Fraco ou incompleto" },
+                        { pergunta: "Por que uma pessoa pode rever uma opinião?", opcoes: ["Novas razões ou evidências podem mudar sua avaliação", "Mudar de ideia é sempre proibido", "Opiniões não podem ser examinadas"], correta: "Novas razões ou evidências podem mudar sua avaliação" }
+                    ]
+                }
+            },
+            historia: {
+                materia: "🏛️ História",
+                perguntas: [
+                    { pergunta: "Quem proclamou a Independência do Brasil?", opcoes: ["Dom Pedro I", "Tiradentes", "Santos Dumont"], correta: "Dom Pedro I" },
+                    { pergunta: "Qual povo já vivia no território brasileiro antes da chegada dos portugueses?", opcoes: ["Povos indígenas", "Romanos", "Vikings"], correta: "Povos indígenas" },
+                    { pergunta: "Que documento registra acontecimentos do passado?", opcoes: ["Fonte histórica", "Receita de bolo", "Lista de compras"], correta: "Fonte histórica" },
+                    { pergunta: "Em que data celebramos a Independência do Brasil?", opcoes: ["7 de setembro", "1 de janeiro", "25 de dezembro"], correta: "7 de setembro" },
+                    { pergunta: "O que um museu ajuda a preservar?", opcoes: ["Objetos e memórias", "Somente alimentos", "Brinquedos novos"], correta: "Objetos e memórias" },
+                    { pergunta: "Qual meio ajuda a conhecer histórias contadas por pessoas mais velhas?", opcoes: ["Relato oral", "Semáforo", "Termômetro"], correta: "Relato oral" },
+                    { pergunta: "Como chamamos o estudo dos acontecimentos do passado?", opcoes: ["História", "Matemática", "Geometria"], correta: "História" },
+                    { pergunta: "Qual destes pode ser um patrimônio histórico?", opcoes: ["Um prédio antigo preservado", "Uma fruta madura", "Uma nuvem passageira"], correta: "Um prédio antigo preservado" },
+                    { pergunta: "Para que servem fotografias antigas?", opcoes: ["Para conhecer costumes e lugares de outras épocas", "Para prever o tempo", "Para medir distâncias"], correta: "Para conhecer costumes e lugares de outras épocas" },
+                    { pergunta: "O calendário organiza a passagem de...", opcoes: ["Dias, meses e anos", "Cores e formas", "Sons e músicas"], correta: "Dias, meses e anos" }
+                ],
+                perguntasMedio: [
+                    { pergunta: "Qual acontecimento marcou o fim da monarquia no Brasil?", opcoes: ["Proclamação da República", "Independência do Brasil", "Chegada da família real"], correta: "Proclamação da República" },
+                    { pergunta: "Em que ano foi proclamada a República no Brasil?", opcoes: ["1889", "1500", "1822"], correta: "1889" },
+                    { pergunta: "Qual documento pode ajudar a pesquisar a história de uma família?", opcoes: ["Certidão antiga", "Cardápio", "Lista de compras"], correta: "Certidão antiga" },
+                    { pergunta: "O que é uma linha do tempo?", opcoes: ["Uma forma de ordenar acontecimentos", "Um mapa de rios", "Uma lista de personagens fictícios"], correta: "Uma forma de ordenar acontecimentos" },
+                    { pergunta: "Qual destes é um exemplo de fonte histórica escrita?", opcoes: ["Carta antiga", "Pegada na areia", "Melodia"], correta: "Carta antiga" },
+                    { pergunta: "Como podemos conhecer costumes de outros tempos?", opcoes: ["Estudando relatos e objetos", "Observando somente o clima de hoje", "Lendo previsões do futuro"], correta: "Estudando relatos e objetos" },
+                    { pergunta: "O que significa preservar um patrimônio histórico?", opcoes: ["Cuidar para que seja mantido", "Apagar seus registros", "Substituí-lo por algo novo"], correta: "Cuidar para que seja mantido" },
+                    { pergunta: "Qual invenção permitiu registrar imagens de pessoas e lugares?", opcoes: ["Fotografia", "Bússola", "Ampulheta"], correta: "Fotografia" },
+                    { pergunta: "O que um relato oral transmite?", opcoes: ["Uma história contada por alguém", "Uma medida de temperatura", "Uma regra de jogo"], correta: "Uma história contada por alguém" },
+                    { pergunta: "Por que comparamos diferentes fontes históricas?", opcoes: ["Para entender melhor um acontecimento", "Para mudar a data dos fatos", "Para apagar informações"], correta: "Para entender melhor um acontecimento" }
+                ],
+                perguntasDificil: [
+                    { pergunta: "Uma fotografia antiga é uma fonte histórica de que tipo?", opcoes: ["Visual", "Oral", "Musical"], correta: "Visual" },
+                    { pergunta: "Por que uma mesma época pode ser lembrada de formas diferentes?", opcoes: ["Pessoas vivem experiências diferentes", "O passado muda todos os dias", "Documentos nunca registram fatos"], correta: "Pessoas vivem experiências diferentes" },
+                    { pergunta: "Qual pergunta ajuda a analisar uma fonte histórica?", opcoes: ["Quem produziu e com qual objetivo?", "Qual é sua cor favorita?", "Quanto ela pesa sempre?"], correta: "Quem produziu e com qual objetivo?" },
+                    { pergunta: "O que um historiador faz ao comparar cartas e fotografias?", opcoes: ["Busca informações que se complementam", "Escolhe uma fonte e ignora todas as outras", "Transforma imagens em mapas"], correta: "Busca informações que se complementam" },
+                    { pergunta: "Qual é uma diferença entre memória e registro histórico?", opcoes: ["A memória é pessoal; registros podem ser analisados", "Memória só existe em livros", "Registros não podem ser escritos"], correta: "A memória é pessoal; registros podem ser analisados" },
+                    { pergunta: "Por que objetos antigos podem ser importantes para a História?", opcoes: ["Revelam aspectos da vida de outras épocas", "Mostram exatamente o futuro", "Substituem todos os relatos"], correta: "Revelam aspectos da vida de outras épocas" },
+                    { pergunta: "O que significa contextualizar um acontecimento?", opcoes: ["Relacioná-lo ao tempo e ao lugar em que ocorreu", "Retirar sua data e seu local", "Transformá-lo em uma opinião"], correta: "Relacioná-lo ao tempo e ao lugar em que ocorreu" },
+                    { pergunta: "Uma carta escrita por uma pessoa que viveu um fato é uma fonte...", opcoes: ["Primária", "Imaginária", "Sem relação com o passado"], correta: "Primária" },
+                    { pergunta: "Por que devemos observar quem produziu um documento histórico?", opcoes: ["A autoria ajuda a compreender seu ponto de vista", "A autoria sempre muda o documento", "O nome revela o futuro"], correta: "A autoria ajuda a compreender seu ponto de vista" },
+                    { pergunta: "Qual atitude é adequada ao estudar diferentes versões de um fato?", opcoes: ["Comparar evidências e pontos de vista", "Aceitar a primeira versão sem analisar", "Descartar todas as fontes"], correta: "Comparar evidências e pontos de vista" }
+                ]
+            },
+            ingles: {
+                materia: "🌐 Inglês",
+                perguntas: [
+                    { pergunta: "O que significa a palavra 'blue'?", opcoes: ["Azul", "Amarelo", "Verde"], correta: "Azul" },
+                    { pergunta: "Como dizemos 'gato' em inglês?", opcoes: ["Cat", "Dog", "Bird"], correta: "Cat" },
+                    { pergunta: "O que significa 'hello'?", opcoes: ["Olá", "Tchau", "Obrigado"], correta: "Olá" },
+                    { pergunta: "Qual número é 'three' em português?", opcoes: ["Três", "Dois", "Cinco"], correta: "Três" },
+                    { pergunta: "Como dizemos 'maçã' em inglês?", opcoes: ["Apple", "Orange", "Banana"], correta: "Apple" },
+                    { pergunta: "O que significa 'good morning'?", opcoes: ["Bom dia", "Boa noite", "Até amanhã"], correta: "Bom dia" },
+                    { pergunta: "Como dizemos 'cachorro' em inglês?", opcoes: ["Dog", "Cat", "Fish"], correta: "Dog" },
+                    { pergunta: "Qual cor significa 'red'?", opcoes: ["Vermelho", "Verde", "Roxo"], correta: "Vermelho" },
+                    { pergunta: "Complete a frase: 'My name __ Ana.'", opcoes: ["is", "are", "am"], correta: "is" },
+                    { pergunta: "O que significa 'thank you'?", opcoes: ["Obrigado(a)", "Por favor", "Com licença"], correta: "Obrigado(a)" }
+                ],
+                perguntasMedio: [
+                    { pergunta: "O que significa 'green'?", opcoes: ["Verde", "Vermelho", "Preto"], correta: "Verde" },
+                    { pergunta: "Como dizemos 'livro' em inglês?", opcoes: ["Book", "Ball", "Door"], correta: "Book" },
+                    { pergunta: "Complete: 'She ___ happy.'", opcoes: ["is", "are", "am"], correta: "is" },
+                    { pergunta: "O que significa 'please'?", opcoes: ["Por favor", "Desculpe", "Boa noite"], correta: "Por favor" },
+                    { pergunta: "Como dizemos 'água' em inglês?", opcoes: ["Water", "Milk", "Bread"], correta: "Water" },
+                    { pergunta: "Qual palavra significa 'casa'?", opcoes: ["House", "Horse", "Mouse"], correta: "House" },
+                    { pergunta: "O que significa 'good night'?", opcoes: ["Boa noite", "Bom dia", "Até logo"], correta: "Boa noite" },
+                    { pergunta: "Complete: 'They ___ friends.'", opcoes: ["are", "is", "am"], correta: "are" },
+                    { pergunta: "Como dizemos 'escola' em inglês?", opcoes: ["School", "Street", "Store"], correta: "School" },
+                    { pergunta: "O que significa 'big'?", opcoes: ["Grande", "Pequeno", "Rápido"], correta: "Grande" }
+                ],
+                perguntasDificil: [
+                    { pergunta: "Complete: 'I ___ breakfast every morning.'", opcoes: ["eat", "eats", "eating"], correta: "eat" },
+                    { pergunta: "Qual frase significa 'Nós estamos estudando'?", opcoes: ["We are studying", "We is studying", "We studying are"], correta: "We are studying" },
+                    { pergunta: "Qual é o plural de 'child'?", opcoes: ["Children", "Childs", "Childes"], correta: "Children" },
+                    { pergunta: "Complete: 'There ___ two apples on the table.'", opcoes: ["are", "is", "am"], correta: "are" },
+                    { pergunta: "O que significa 'Where is the library?'?", opcoes: ["Onde fica a biblioteca?", "Quem está na biblioteca?", "Quando a biblioteca abre?"], correta: "Onde fica a biblioteca?" },
+                    { pergunta: "Qual palavra completa: 'Yesterday, we ___ to the park.'?", opcoes: ["went", "go", "going"], correta: "went" },
+                    { pergunta: "Qual é o contrário de 'early'?", opcoes: ["Late", "Fast", "Small"], correta: "Late" },
+                    { pergunta: "Complete: 'This is ___ orange.'", opcoes: ["an", "a", "the a"], correta: "an" },
+                    { pergunta: "O que significa 'Can you help me?'?", opcoes: ["Você pode me ajudar?", "Você me conhece?", "Você quer ir embora?"], correta: "Você pode me ajudar?" },
+                    { pergunta: "Qual frase está no passado?", opcoes: ["She played soccer", "She plays soccer", "She is playing soccer"], correta: "She played soccer" }
+                ]
+            },
+            artes: {
+                materia: "🖌️ Artes",
+                perguntas: [
+                    { pergunta: "Quais cores misturamos para formar o verde?", opcoes: ["Azul e amarelo", "Vermelho e azul", "Preto e branco"], correta: "Azul e amarelo" },
+                    { pergunta: "Qual material pode ser usado para desenhar?", opcoes: ["Lápis de cor", "Colher", "Chave"], correta: "Lápis de cor" },
+                    { pergunta: "Qual forma tem três lados?", opcoes: ["Triângulo", "Círculo", "Retângulo"], correta: "Triângulo" },
+                    { pergunta: "O que uma colagem pode usar?", opcoes: ["Recortes de papel", "Água apenas", "Somente pedras"], correta: "Recortes de papel" },
+                    { pergunta: "A arte pode ajudar a expressar...", opcoes: ["Ideias e sentimentos", "Somente números", "Regras de trânsito"], correta: "Ideias e sentimentos" },
+                    { pergunta: "Qual instrumento é usado para pintar?", opcoes: ["Pincel", "Garfo", "Régua"], correta: "Pincel" },
+                    { pergunta: "Quais cores são chamadas de primárias na pintura?", opcoes: ["Vermelho, amarelo e azul", "Verde, roxo e laranja", "Preto, branco e cinza"], correta: "Vermelho, amarelo e azul" },
+                    { pergunta: "O que é uma escultura?", opcoes: ["Uma obra com forma e volume", "Uma música cantada", "Uma história escrita"], correta: "Uma obra com forma e volume" },
+                    { pergunta: "Qual material pode ser reutilizado em uma criação artística?", opcoes: ["Papelão limpo", "Alimento estragado", "Pilha usada"], correta: "Papelão limpo" },
+                    { pergunta: "Em um desenho, o que usamos para preencher uma área?", opcoes: ["Cores", "Números de telefone", "Sons"], correta: "Cores" }
+                ],
+                perguntasMedio: [
+                    { pergunta: "O que é uma colagem?", opcoes: ["Uma composição feita com materiais colados", "Uma pintura feita só com água", "Uma escultura de metal"], correta: "Uma composição feita com materiais colados" },
+                    { pergunta: "Qual par forma uma cor secundária quando misturado?", opcoes: ["Azul e amarelo", "Azul e vermelho", "Preto e branco"], correta: "Azul e amarelo" },
+                    { pergunta: "O que é uma textura em uma obra?", opcoes: ["A aparência ou sensação de uma superfície", "O tamanho do papel", "O nome do artista"], correta: "A aparência ou sensação de uma superfície" },
+                    { pergunta: "Qual ferramenta pode criar linhas finas em uma pintura?", opcoes: ["Pincel fino", "Rolo grande", "Esponja grossa"], correta: "Pincel fino" },
+                    { pergunta: "O que significa fazer um esboço?", opcoes: ["Criar um desenho inicial", "Apagar uma obra pronta", "Misturar todas as tintas"], correta: "Criar um desenho inicial" },
+                    { pergunta: "Qual elemento visual pode indicar movimento?", opcoes: ["Linhas curvas", "Uma folha em branco", "Um ponto isolado sempre"], correta: "Linhas curvas" },
+                    { pergunta: "O que é uma paisagem em uma obra de arte?", opcoes: ["Uma representação de um lugar", "Uma lista de cores", "Um tipo de moldura"], correta: "Uma representação de um lugar" },
+                    { pergunta: "Para que serve uma paleta de pintura?", opcoes: ["Apoiar e misturar tintas", "Cortar papel", "Medir uma escultura"], correta: "Apoiar e misturar tintas" },
+                    { pergunta: "Qual material pode criar volume em uma escultura?", opcoes: ["Argila", "Lápis", "Folha de papel plana"], correta: "Argila" },
+                    { pergunta: "O que é contraste entre cores?", opcoes: ["Uma diferença visual entre cores", "A mistura de todos os materiais", "A ausência de formas"], correta: "Uma diferença visual entre cores" }
+                ],
+                perguntasDificil: [
+                    { pergunta: "Como a perspectiva ajuda em um desenho?", opcoes: ["Cria a impressão de profundidade", "Apaga as cores", "Transforma linhas em sons"], correta: "Cria a impressão de profundidade" },
+                    { pergunta: "O que é composição visual?", opcoes: ["A organização dos elementos em uma obra", "A receita usada para fabricar tinta", "A altura de uma parede"], correta: "A organização dos elementos em uma obra" },
+                    { pergunta: "Como cores complementares costumam aparecer?", opcoes: ["Em posições opostas no círculo cromático", "Sempre lado a lado no círculo", "Somente em tons de cinza"], correta: "Em posições opostas no círculo cromático" },
+                    { pergunta: "Qual escolha pode destacar um elemento principal da obra?", opcoes: ["Usar contraste de cor e tamanho", "Pintar todos os elementos iguais", "Retirar todos os contornos"], correta: "Usar contraste de cor e tamanho" },
+                    { pergunta: "O que é uma instalação artística?", opcoes: ["Uma obra organizada em um espaço", "Um desenho feito apenas com letras", "Uma técnica para afiar lápis"], correta: "Uma obra organizada em um espaço" },
+                    { pergunta: "Por que artistas fazem estudos antes de uma obra?", opcoes: ["Para testar ideias e composições", "Para impedir qualquer mudança", "Para esconder os materiais"], correta: "Para testar ideias e composições" },
+                    { pergunta: "O que pode mudar a leitura de uma imagem?", opcoes: ["O contexto e o ponto de vista", "Somente o peso do papel", "A quantidade de páginas do caderno"], correta: "O contexto e o ponto de vista" },
+                    { pergunta: "Qual técnica cria uma imagem com pequenos pontos?", opcoes: ["Pontilhismo", "Colagem", "Modelagem"], correta: "Pontilhismo" },
+                    { pergunta: "O que é uma obra abstrata?", opcoes: ["Uma obra que não representa diretamente objetos reais", "Uma fotografia sem cores", "Um desenho feito somente de letras"], correta: "Uma obra que não representa diretamente objetos reais" },
+                    { pergunta: "Como a repetição de formas pode afetar uma composição?", opcoes: ["Pode criar ritmo visual", "Sempre apaga o fundo", "Impede o uso de cores"], correta: "Pode criar ritmo visual" }
+                ]
+            },
+            musica: {
+                materia: "🎵 Música",
+                pergunta: "Qual instrumento tem teclas pretas e brancas?",
+                opcoes: ["Violão", "Piano", "Tambor"],
+                correta: "Piano"
+            },
+            "meio-ambiente": {
+                materia: "🌱 Meio Ambiente",
+                pergunta: "Qual atitude ajuda a cuidar do meio ambiente?",
+                opcoes: ["Reciclar materiais", "Jogar lixo no chão", "Desperdiçar água"],
+                correta: "Reciclar materiais"
+            },
+            memoria: {
+                materia: "🃏 Memória",
+                pergunta: "Qual número apareceu primeiro: 3, 7 ou 5?",
+                opcoes: ["3", "7", "5"],
+                correta: "3"
+            },
+            coordenacao: {
+                materia: "🤲 Coordenação Motora",
+                pergunta: "Qual atividade ajuda a desenvolver a coordenação motora?",
+                opcoes: ["Recortar com cuidado", "Ficar parado", "Fechar os olhos"],
+                correta: "Recortar com cuidado"
+            }
+        };
+
+        const chave = new URLSearchParams(window.location.search).get("atividade") || "matematica";
+        const atividade = atividades[chave] || atividades.matematica;
+        const materia = document.getElementById("materia");
+        const pergunta = document.getElementById("pergunta");
+        const opcoes = document.getElementById("opcoes");
+        const resultado = document.getElementById("resultado");
+        const proxima = document.getElementById("proxima");
+        const niveis = document.getElementById("niveis");
+        const displayRating = document.getElementById("display-rating");
+        const nivelAdaptativo = document.getElementById("nivel-adaptativo");
+        const nomesNiveis = { facil: "Fácil", medio: "Médio", dificil: "Difícil" };
+        const parametros = new URLSearchParams(window.location.search);
+        const nivelSolicitado = parametros.get("nivel");
+        const ratingsBase = { facil: 800, medio: 1000, dificil: 1250 };
+        const niveisOrdenados = ["facil", "medio", "dificil"];
+        const emailAluno = sessionStorage.getItem("eduEspecialAlunoAtivo") || "visitante";
+        const perfilAluno = JSON.parse(localStorage.getItem("eduEspecialAlunos") || "[]")
+            .find(aluno => aluno.email.toLowerCase() === emailAluno.toLowerCase());
+        const anoEscolar = perfilAluno && perfilAluno.anoEscolar || "";
+        const ajusteAnoEscolar = ano => {
+            const correspondencia = typeof ano === "string"
+                ? ano.match(/^(fundamental|medio)-([1-9])$/)
+                : null;
+
+            if (!correspondencia) {
+                return 0;
+            }
+
+            const serie = Number(correspondencia[2]);
+            return correspondencia[1] === "medio"
+                ? 130 + (serie - 1) * 20
+                : (serie - 1) * 15;
+        };
+        const ajusteAnoAtual = ajusteAnoEscolar(anoEscolar);
+        const rotuloAnoEscolar = ano => {
+            const correspondencia = typeof ano === "string"
+                ? ano.match(/^(fundamental|medio)-([1-9])$/)
+                : null;
+
+            if (!correspondencia) {
+                return "";
+            }
+
+            const etapa = correspondencia[1] === "medio" ? "Médio" : "Fundamental";
+            return correspondencia[2] + "º ano do Ensino " + etapa;
+        };
+        const chaveElo = "eduEspecialElo:"
+            + encodeURIComponent(emailAluno.trim().toLowerCase()) + ":" + chave;
+        const estadoEloSalvo = JSON.parse(localStorage.getItem(chaveElo) || "null");
+        const ajusteAnoSalvo = Number.isFinite(estadoEloSalvo && estadoEloSalvo.ajusteAnoEscolar)
+            ? estadoEloSalvo.ajusteAnoEscolar
+            : estadoEloSalvo && typeof estadoEloSalvo.anoEscolar === "string"
+                && estadoEloSalvo.anoEscolar.startsWith("medio-") ? 130 : 0;
+        const nivelInicial = Object.hasOwn(nomesNiveis, nivelSolicitado) ? nivelSolicitado : "medio";
+        let ratingAluno = Number.isFinite(estadoEloSalvo && estadoEloSalvo.rating)
+            ? estadoEloSalvo.rating + ajusteAnoAtual
+                - ajusteAnoSalvo
+            : ratingsBase[nivelInicial] + ajusteAnoAtual;
+        const questoesRespondidas = Array.isArray(estadoEloSalvo && estadoEloSalvo.questoesRespondidas)
+            ? estadoEloSalvo.questoesRespondidas
+            : Object.keys(estadoEloSalvo && estadoEloSalvo.ratingsQuestoes || {});
+        const ratingsQuestoes = estadoEloSalvo && estadoEloSalvo.ratingsQuestoes
+            && typeof estadoEloSalvo.ratingsQuestoes === "object"
+            ? estadoEloSalvo.ratingsQuestoes
+            : {};
+        const bancosPorNivel = atividade.niveis
+            ? {
+                facil: atividade.niveis.facil || [],
+                medio: atividade.niveis.medio || [],
+                dificil: [
+                    ...(atividade.niveis.dificil || []),
+                    ...(atividade.niveis.dificilExtra || [])
+                ]
+            }
+            : {
+                facil: atividade.perguntas || [atividade],
+                medio: atividade.perguntasMedio || atividade.perguntas || [atividade],
+                dificil: atividade.perguntasDificil || atividade.perguntas || [atividade]
+            };
+        const perguntasDisponiveis = [];
+        const perguntasConhecidas = new Set();
+        niveisOrdenados.forEach((nivel) => {
+            (bancosPorNivel[nivel] || []).forEach((questao, indiceQuestao) => {
+                const assinatura = [questao.pergunta, questao.correta, ...questao.opcoes].join("|");
+                if (perguntasConhecidas.has(assinatura)) {
+                    return;
+                }
+                perguntasConhecidas.add(assinatura);
+                const id = nivel + ":" + indiceQuestao;
+                perguntasDisponiveis.push({
+                    ...questao,
+                    nivel,
+                    id,
+                    rating: Number.isFinite(ratingsQuestoes[id])
+                        ? ratingsQuestoes[id]
+                        : ratingsBase[nivel]
+                });
+            });
+        });
+        const perguntasIneditas = perguntasDisponiveis.filter(
+            (questao) => !questoesRespondidas.includes(questao.id)
+        );
+        const perguntasDaRodada = embaralhar(perguntasIneditas);
+        const totalPerguntasRodada = Math.min(10, perguntasDaRodada.length);
+        const perguntasUsadas = new Set();
+        let indice = 0;
+        let acertos = 0;
+        let questaoAtual;
+        let atividadeConcluida = false;
+        const atividadeEsgotada = totalPerguntasRodada === 0;
+
+        function embaralhar(itens) {
+            const resultado = [...itens];
+            for (let indice = resultado.length - 1; indice > 0; indice -= 1) {
+                const destino = Math.floor(Math.random() * (indice + 1));
+                [resultado[indice], resultado[destino]] = [resultado[destino], resultado[indice]];
+            }
+            return resultado;
+        }
+
+        function atualizarBotaoProxima(texto, icone = "→") {
+            proxima.innerHTML =
+                '<span class="texto-botao"></span>' +
+                '<span class="icone-botao" aria-hidden="true"></span>';
+            proxima.querySelector(".texto-botao").textContent = texto;
+            proxima.querySelector(".icone-botao").textContent = icone;
+        }
+
+        function salvarElo() {
+            localStorage.setItem(chaveElo, JSON.stringify({
+                rating: ratingAluno,
+                anoEscolar,
+                ajusteAnoEscolar: ajusteAnoAtual,
+                ratingsQuestoes,
+                questoesRespondidas
+            }));
+        }
+
+        function atualizarElo(acertou, questao) {
+            const probabilidadeAcerto = 1 / (
+                1 + Math.pow(10, (questao.rating - ratingAluno) / 400)
+            );
+            const resultadoResposta = acertou ? 1 : 0;
+            ratingAluno = Math.round(ratingAluno + 32 * (resultadoResposta - probabilidadeAcerto));
+            questao.rating = Math.round(
+                questao.rating + 16 * (probabilidadeAcerto - resultadoResposta)
+            );
+            ratingsQuestoes[questao.id] = questao.rating;
+            if (!questoesRespondidas.includes(questao.id)) {
+                questoesRespondidas.push(questao.id);
+            }
+            salvarElo();
+            atualizarIndicadorNivel();
+        }
+
+        function atualizarIndicadorNivel() {
+            const nivelAtual = niveisOrdenados.reduce((nivelMaisProximo, nivel) =>
+                Math.abs(ratingsBase[nivel] - ratingAluno)
+                    <= Math.abs(ratingsBase[nivelMaisProximo] - ratingAluno)
+                    ? nivel
+                    : nivelMaisProximo,
+            niveisOrdenados[0]);
+
+            displayRating.textContent = ratingAluno;
+            nivelAdaptativo.textContent = "Nível " + nomesNiveis[nivelAtual]
+                + (anoEscolar ? " · " + rotuloAnoEscolar(anoEscolar) : "");
+            niveis.replaceChildren();
+            niveisOrdenados.forEach((nivel) => {
+                const indicador = document.createElement("span");
+                indicador.className = "botao-nivel";
+                indicador.textContent = nomesNiveis[nivel];
+                if (nivel === nivelAtual) {
+                    indicador.classList.add("selecionado");
+                    indicador.setAttribute("aria-current", "true");
+                }
+                niveis.appendChild(indicador);
+            });
+        }
+
+        function nivelAtualAdaptativo() {
+            return niveisOrdenados.reduce((nivelMaisProximo, nivel) =>
+                Math.abs(ratingsBase[nivel] - ratingAluno)
+                    <= Math.abs(ratingsBase[nivelMaisProximo] - ratingAluno)
+                    ? nivel
+                    : nivelMaisProximo,
+            niveisOrdenados[0]);
+        }
+
+        function escolherQuestao() {
+            return perguntasDaRodada
+                .filter((questao) => !perguntasUsadas.has(questao.id))
+                .reduce((maisProxima, questao) =>
+                    !maisProxima
+                        || Math.abs(questao.rating - ratingAluno)
+                            < Math.abs(maisProxima.rating - ratingAluno)
+                        ? questao
+                        : maisProxima,
+                null);
+        }
+
+        materia.textContent = atividade.materia;
+        atualizarIndicadorNivel();
+
+        if (atividadeEsgotada) {
+            atividadeConcluida = true;
+            pergunta.textContent = "🎉 Você já respondeu a todas as questões desta matéria!";
+            resultado.textContent = "Escolha outra matéria para continuar aprendendo.";
+            atualizarBotaoProxima("Escolher outra matéria", "←");
+            proxima.hidden = false;
+        }
+
+        function carregarQuestao() {
+            questaoAtual = escolherQuestao();
+            perguntasUsadas.add(questaoAtual.id);
+            pergunta.textContent = questaoAtual.pergunta;
+            opcoes.innerHTML = "";
+            resultado.textContent = "";
+            resultado.className = "resultado";
+            proxima.hidden = true;
+            atualizarBotaoProxima(indice < totalPerguntasRodada - 1
+                ? "Próxima questão"
+                : "Voltar para atividades",
+            indice < totalPerguntasRodada - 1 ? "→" : "←");
+
+            const opcoesOrdenadas = embaralhar(questaoAtual.opcoes);
+
+            opcoesOrdenadas.forEach((opcao) => {
+                const botao = document.createElement("button");
+                botao.className = "opcao";
+                botao.textContent = opcao;
+                botao.addEventListener("click", () => {
+                    opcoes.querySelectorAll("button").forEach((item) => item.disabled = true);
+                    const acertou = opcao === questaoAtual.correta;
+                    atualizarElo(acertou, questaoAtual);
+                    if (acertou) {
+                        acertos += 1;
+                        resultado.textContent = "✅ Muito bem! Você acertou!";
+                        resultado.className = "resultado certo";
+                    } else {
+                        resultado.textContent = "❌ Quase! A resposta correta é " + questaoAtual.correta + ".";
+                        resultado.className = "resultado errado";
+                    }
+                    proxima.hidden = false;
+                });
+                opcoes.appendChild(botao);
+            });
+        }
+
+        if (!atividadeEsgotada) {
+            carregarQuestao();
+        }
+
+        proxima.addEventListener("click", () => {
+            if (atividadeConcluida) {
+                if (!atividadeEsgotada) {
+                    if (window.salvarProgressoAdaptativo) {
+                        window.salvarProgressoAdaptativo(
+                            chave,
+                            acertos,
+                            totalPerguntasRodada,
+                            atividade.materia + " - Dificuldade adaptativa",
+                            ratingAluno,
+                            nivelAtualAdaptativo()
+                        );
+                    }
+                }
+                window.location.href = "botão atividade.html";
+            } else if (indice < totalPerguntasRodada - 1) {
+                indice += 1;
+                carregarQuestao();
+            } else {
+                atividadeConcluida = true;
+                const total = totalPerguntasRodada;
+                pergunta.textContent = "🎉 Atividade concluída!";
+                opcoes.innerHTML = "";
+                resultado.textContent = "Você acertou " + acertos + " de " + total + " questões!";
+                resultado.className = "resultado certo";
+                atualizarBotaoProxima("Voltar para atividades", "←");
+                proxima.hidden = false;
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

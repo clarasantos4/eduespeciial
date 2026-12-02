@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduEspecial</title>
+
+    <link rel="stylesheet" href="novo.css">
+    <link rel="stylesheet" href="cabecalho.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">
+            ⭐ <span>Edu<span>Especial</span></span>
+        </div>
+
+        <nav>
+            <a href="modelotcc.html" class="ativo"> Início</a>
+            <a href="botão atividade.html"> Atividades</a>
+            <a href="botao progresso.html"> Progresso</a>
+            <a href="professor.html">Professor</a>
+            <a href="cadastro.html"> Cadastro </a>
+            <a href="sobre nos.html"> Sobre nós</a>
+        </nav>
+
+        <div class="acessibilidade">
+            <button id="tema">🌙</button>
+            <button id="aumentar">A+</button>
+            <button id="diminuir">A-</button>
+        </div>
+    </header>
+    <main>
+        <section class="progresso progresso-painel">
+            <div class="progresso-topo">
+                <div>
+                    <p class="progresso-etiqueta">SEU CAMINHO DE APRENDIZAGEM</p>
+                    <h1>Meu progresso</h1>
+                    <p>Acompanhe suas atividades e conquistas.</p>
+                </div>
+                <span class="progresso-icone" aria-hidden="true">📊</span>
+            </div>
+            <div id="acessoAluno" class="acesso-aluno"></div>
+
+            <div id="conteudoProgresso" hidden>
+                <div class="cards-progresso">
+                    <div class="card-progresso indicador-geral">
+                        <span aria-hidden="true">📈</span>
+                        <h2 id="progressoGeral">0%</h2>
+                        <p>Precisão geral</p>
+                    </div>
+                    <div class="card-progresso indicador-atividades">
+                        <span aria-hidden="true">📝</span>
+                        <h2 id="atividadesConcluidas">0</h2>
+                        <p>Atividades concluídas</p>
+                    </div>
+                    <div class="card-progresso indicador-pontos">
+                        <span aria-hidden="true">⭐</span>
+                        <h2 id="pontos">0</h2>
+                        <p>Pontos conquistados</p>
+                    </div>
+                </div>
+
+                <section class="nivel" aria-labelledby="nivelAluno">
+                    <div class="nivel-cabecalho">
+                        <div>
+                            <p class="progresso-etiqueta">VISÃO GERAL</p>
+                            <h2 id="nivelAluno">Nível 1</h2>
+                        </div>
+                        <strong id="percentualGeral">0% concluído</strong>
+                    </div>
+                    <div class="barra" role="progressbar" aria-label="Precisão geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div id="barraGeral" class="barra-preenchida" style="width: 0%;"></div>
+                    </div>
+                    <p class="nivel-ajuda">A precisão é calculada com base nas respostas das atividades.</p>
+                </section>
+
+                <div class="progresso-detalhes">
+                    <section class="materias" aria-labelledby="tituloProgressoMaterias">
+                        <div class="titulo-secao-progresso">
+                            <span aria-hidden="true">📚</span>
+                            <div>
+                                <p class="progresso-etiqueta">DISCIPLINAS</p>
+                                <h2 id="tituloProgressoMaterias">Progresso por área</h2>
+                            </div>
+                        </div>
+                        <div id="progressoMaterias"></div>
+                    </section>
+
+                    <section class="historico-atividades" aria-labelledby="tituloHistoricoAtividades">
+                        <div class="titulo-secao-progresso">
+                            <span aria-hidden="true">📝</span>
+                            <div>
+                                <p class="progresso-etiqueta">RECENTES</p>
+                                <h2 id="tituloHistoricoAtividades">Atividades realizadas</h2>
+                            </div>
+                        </div>
+                        <div id="listaHistoricoAtividades"></div>
+                    </section>
+                </div>
+
+                <section class="meta" aria-labelledby="tituloMetaSemanal">
+                    <div class="titulo-secao-progresso">
+                        <span aria-hidden="true">🎯</span>
+                        <div>
+                            <p class="progresso-etiqueta">ACOMPANHAMENTO</p>
+                            <h2 id="tituloMetaSemanal">Meu resumo</h2>
+                        </div>
+                    </div>
+                    <p id="metaTexto">Você acertou 0 de 0 questões!</p>
+                </section>
+            </div>
+        </section>
+    </main>
+    <div id="baloes" class="baloes" aria-hidden="true"></div>
+    <!-- MENSAGEM FINAL -->
+        <div class="mensagem">
+            😊 &nbsp;
+            Aprender pode ser divertido, simples
+            e acessível para todos! 💙
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

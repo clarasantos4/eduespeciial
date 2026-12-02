@@ -1,0 +1,109 @@
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:#f4f7fb;
+animation: pulsarFundo 5s infinite;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+
+background:#EAF6FF;
+backdrop-filter: blur(12px);
+
+position:sticky;
+top:0;
+
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+font-size:22px;
+color:#1b4ed8;
+}
+
+.logo-icon{
+font-size:30px;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes pulsarFundo {
+  0% { background-color: rgb(64, 196, 248) }
+  50% { background-color:rgb(82, 195, 230) }
+  100% { background-color:rgb(176, 234, 241) }
+}
+
+/* MENU */
+
+.menu a{
+text-decoration:none;
+color:#333;
+margin:0 18px;
+font-weight:600;
+position:relative;
+transition:0.3s;
+}
+
+.menu a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+background:#1b4ed8;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+.menu a:hover{
+color:#1b4ed8;
+}
+
+.menu a:hover::after{
+width:100%;
+}
+
+/* BOTÃO */
+
+.login-btn{
+text-decoration:none;
+padding:10px 22px;
+border-radius:30px;
+background:linear-gradient(135deg,#3b82f6,#6366f1);
+color:white;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.login-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+h4{
+    text-align: center;
+    margin-top: 50px;
+    margin-left: 30px;
+    margin-right: 40px;
+}
+@keyframes gradientAnimation{
+    0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+
+

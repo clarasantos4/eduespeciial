@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduEspecial</title> 
+    <link rel="stylesheet" href="novo.css">
+    <link rel="stylesheet" href="cabecalho.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">
+            ⭐ <span>Edu<span>Especial</span></span>
+        </div>
+
+        <nav>
+            <a href="modelotcc.html"> Início</a>
+            <a href="botão atividade.html"> Atividades</a>
+            <a href="botao progresso.html"> Progresso</a>
+            <a href="professor.html" class="ativo"> Professor</a>
+            <a href="cadastro.html"> Cadastro</a>
+            <a href="sobre nos.html"> Sobre nós</a>
+        </nav>
+
+        <div class="acessibilidade">
+            <button id="tema">🌙</button>
+            <button id="aumentar">A+</button>
+            <button id="diminuir">A-</button>
+        </div>
+    </header>
+
+      
+    <main class="pagina-professor">
+        <section id="loginProfessor" class="area-professor acesso-professor" aria-labelledby="tituloAcessoProfessor" hidden>
+            <p class="rotulo-painel">ÁREA RESTRITA</p>
+            <h1 id="tituloAcessoProfessor">Acesso do professor</h1>
+            <p>Entre para gerenciar atividades e acompanhar sua turma.</p>
+            <div class="formulario">
+                <form id="formLoginProfessor">
+                    <label for="loginEmailProfessor">E-mail</label>
+                    <input type="email" id="loginEmailProfessor" placeholder="professor@escola.com" autocomplete="username" required>
+                    <label for="loginSenhaProfessor">Senha</label>
+                    <input type="password" id="loginSenhaProfessor" placeholder="Sua senha" autocomplete="current-password" required>
+                    <button type="submit">Entrar</button>
+                    <p id="mensagemLoginProfessor" class="mensagem-autenticacao" role="status" aria-live="polite"></p>
+                </form>
+                <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se como professor</a>.</p>
+            </div>
+        </section>
+
+        <section id="professor" class="area-professor professor-dashboard" aria-labelledby="tituloPainelProfessor" hidden>
+            <header class="professor-topo">
+                <div class="professor-apresentacao">
+                    <p class="rotulo-painel">PAINEL DA TURMA</p>
+                    <h1 id="tituloPainelProfessor" tabindex="-1">Área do professor</h1>
+                    <p>Bem-vindo(a), <strong id="nomeProfessorAtivo">professor(a)</strong>. Matéria lecionada: <strong id="materiaProfessorAtivo">não informada</strong>. Organize sua turma e acompanhe os alunos.</p>
+                </div>
+                <button type="button" class="botao-sair-professor" onclick="sairProfessor()">Sair da conta</button>
+            </header>
+
+            <section id="visaoAcaoProfessor" class="visao-acao-professor" aria-labelledby="tituloAcaoProfessor" hidden>
+                <button type="button" class="botao-voltar-professor" onclick="voltarPainelProfessor()">← Voltar ao painel</button>
+                <p class="rotulo-painel">ÁREA DO PROFESSOR</p>
+                <h2 id="tituloAcaoProfessor" tabindex="-1"></h2>
+                <div id="conteudoAcaoProfessor" aria-live="polite"></div>
+            </section>
+
+            <section class="secao-resumo-professor" aria-labelledby="tituloResumoProfessor">
+                <div class="titulo-secao-professor">
+                    <p class="rotulo-painel">VISÃO GERAL</p>
+                    <h2 id="tituloResumoProfessor">Resumo da turma</h2>
+                </div>
+                <div class="resumo-professor">
+                    <article class="indicador-turma indicador-alunos">
+                        <span class="icone-indicador" aria-hidden="true">👥</span>
+                        <div><span>Alunos na turma</span><strong id="resumoAlunos">0</strong></div>
+                    </article>
+                    <article class="indicador-turma indicador-atividades">
+                        <span class="icone-indicador" aria-hidden="true">📝</span>
+                        <div><span>Atividades publicadas</span><strong id="resumoAtividades">0</strong></div>
+                    </article>
+                    <article class="indicador-turma indicador-respostas">
+                        <span class="icone-indicador" aria-hidden="true">📬</span>
+                        <div><span>Respostas recebidas</span><strong id="resumoRespostas">0</strong></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="secao-gestao-professor" aria-labelledby="tituloGestaoProfessor">
+                <div class="titulo-secao-professor">
+                    <p class="rotulo-painel">GESTÃO DA TURMA</p>
+                    <h2 id="tituloGestaoProfessor">Acompanhe e organize</h2>
+                    <p>Acesse os alunos, atividades e resultados da sua turma.</p>
+                </div>
+                <div class="professor-cards">
+                    <article class="professor-card" id="cardAlunos" data-acao-card="alunos" tabindex="0" aria-label="Abrir a área de alunos" aria-labelledby="tituloCardAlunos">
+                        <div class="professor-card-titulo"><span aria-hidden="true">👥</span><div><h3 id="tituloCardAlunos">Alunos</h3><p>Gerencie quem faz parte da sua turma.</p></div></div>
+                        <div id="listaAlunosProfessor" class="lista-alunos-professor"></div>
+                        <div class="acoes-professor-card">
+                            <button type="button" onclick="abrirAcaoCardProfessor('alunos')">Selecionar alunos</button>
+                            <button type="button" class="botao-secundario-professor" onclick="verAlunos()">Atualizar lista</button>
+                        </div>
+                    </article>
+
+                    <article class="professor-card" data-acao-card="criar-atividade" tabindex="0" aria-label="Abrir a criação de atividade" aria-labelledby="tituloCardCriarAtividade">
+                        <div class="professor-card-titulo"><span aria-hidden="true">📝</span><div><h3 id="tituloCardCriarAtividade">Criar atividade</h3><p>Prepare uma tarefa para um ou mais alunos.</p></div></div>
+                        <p class="descricao-card-professor">Escolha os destinatários e publique uma atividade para sua turma.</p>
+                        <div class="acoes-professor-card">
+                            <button type="button" onclick="abrirAcaoCardProfessor('criar-atividade')">Criar atividade</button>
+                        </div>
+                    </article>
+
+                    <article class="professor-card" data-acao-card="desempenho" tabindex="0" aria-label="Abrir o desempenho dos alunos" aria-labelledby="tituloCardDesempenho">
+                        <div class="professor-card-titulo"><span aria-hidden="true">📊</span><div><h3 id="tituloCardDesempenho">Desempenho</h3><p>Acompanhe o desenvolvimento dos alunos.</p></div></div>
+                        <p class="descricao-card-professor">Consulte o progresso geral e as respostas recentes da turma.</p>
+                        <div class="acoes-professor-card">
+                            <button type="button" onclick="abrirAcaoCardProfessor('desempenho')">Ver desempenho</button>
+                        </div>
+                    </article>
+
+                    <article class="professor-card" data-acao-card="atividades" tabindex="0" aria-label="Abrir as atividades publicadas" aria-labelledby="tituloCardAtividades">
+                        <div class="professor-card-titulo"><span aria-hidden="true">📚</span><div><h3 id="tituloCardAtividades">Atividades</h3><p>Consulte as tarefas já publicadas.</p></div></div>
+                        <div id="listaAtividadesProfessor" class="lista-atividades-professor"></div>
+                        <div class="acoes-professor-card">
+                            <button type="button" onclick="abrirAcaoCardProfessor('atividades')">Ver atividades</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="resultado-desempenho-professor" aria-label="Resultados de desempenho" aria-live="polite">
+                <div id="resultadoDesempenhoProfessor"></div>
+            </section>
+            <section id="resultadoProfessor" class="resultado-professor" aria-label="Detalhes da turma" aria-live="polite"></section>
+        </section>
+        <!-- MENSAGEM FINAL -->
+        <div class="mensagem">
+            😊 &nbsp;
+            Aprender pode ser divertido, simples
+            e acessível para todos! 💙
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

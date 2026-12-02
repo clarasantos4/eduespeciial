@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduEspecial</title> 
+    <link rel="stylesheet" href="stylem.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">
+            ⭐ <span>Edu<span>Especial</span></span>
+        </div>
+
+        <nav>
+            <a href="modelotcc.html" class="ativo"> Início</a>
+            <a href="botão atividade.html"> Atividades</a>
+            <a href="botao progresso.html"> Progresso</a>
+            <a href="professor.html"> Professor</a>
+            <a href="cadastro.html"> Cadastro</a>
+            <a href="sobre nos.html"> Sobre nós</a>
+        </nav>
+
+        <div class="acessibilidade">
+            <button id="tema">🌙</button>
+            <button id="aumentar">A+</button>
+            <button id="diminuir">A-</button>
+        </div>
+    </header>
+
+      
+    <main class="pagina-cadastro">
+        <section class="cabecalho-cadastro">
+            <p class="rotulo-cadastro">EDUESPECIAL · PERFIS</p>
+            <h1>Cadastros</h1>
+            <p>Crie perfis de alunos e configure o acesso do professor.</p>
+        </section>
+
+        <section class="cadastro-layout" aria-label="Formulários de cadastro">
+            <article class="bloco-cadastro cadastro-aluno">
+                <div class="titulo-bloco-cadastro">
+                    <span aria-hidden="true">👩‍🎓</span>
+                    <div>
+                        <h2>Cadastro do aluno</h2>
+                        <p>Preencha os dados para criar o perfil de aprendizagem.</p>
+                    </div>
+                </div>
+                <form id="formAluno">
+                    <label for="nomeAluno">Nome completo</label>
+                    <input type="text" id="nomeAluno" autocomplete="name" required>
+                    <label for="dataNascimento">Data de nascimento</label>
+                    <input type="date" id="dataNascimento" required>
+                    <label for="anoEscolar">Ano escolar</label>
+                    <select id="anoEscolar" required></select>
+                    <label for="fotoAluno">Foto do aluno (opcional)</label>
+                    <input type="file" id="fotoAluno" accept="image/jpeg,image/png,image/webp" aria-describedby="ajudaFotoAluno">
+                    <small id="ajudaFotoAluno">JPG, PNG ou WebP, até 5 MB. A imagem será reduzida para armazenamento.</small>
+                    <label for="emailAluno">E-mail do aluno</label>
+                    <input type="email" id="emailAluno" autocomplete="email" required>
+                    <label for="senhaAluno">Senha (mínimo de 8 caracteres)</label>
+                    <input type="password" id="senhaAluno" minlength="8" autocomplete="new-password" required>
+                    <label for="confirmarSenhaAluno">Confirme a senha</label>
+                    <input type="password" id="confirmarSenhaAluno" minlength="8" autocomplete="new-password" required>
+                    <label for="necessidadeAluno">Necessidade de apoio</label>
+                    <select id="necessidadeAluno" required>
+                        <option value="">Selecione uma opção</option>
+                        <option>Deficiência intelectual</option>
+                        <option>TDAH</option>
+                        <option>TEA</option>
+                        <option>altas habilidades/ superdotação</option>
+                        <option>trastornos especificos de aprendizagem</option>
+                    </select>
+                    <button type="submit">Cadastrar aluno</button>
+                </form>
+            </article>
+
+            <article class="bloco-cadastro cadastro-professor">
+                <div class="titulo-bloco-cadastro">
+                    <span aria-hidden="true">👩‍🏫</span>
+                    <div>
+                        <h2>Cadastro do professor</h2>
+                        <p>Crie uma conta individual, selecione sua turma e acesse o painel com seu e-mail e senha.</p>
+                    </div>
+                </div>
+                <form id="formProfessor">
+                    <label for="nomeProfessor">Nome completo</label>
+                    <input type="text" id="nomeProfessor" autocomplete="name" required>
+                    <label for="materiaProfessor">Matéria que leciona</label>
+                    <select id="materiaProfessor" required>
+                        <option value="">Selecione uma matéria</option>
+                        <option>Matemática</option>
+                        <option>Português</option>
+                        <option>Ciências</option>
+                        <option>Geografia</option>
+                        <option>professor de apoio</option>
+                        <option>Inglês</option>
+                        <option>História</option>
+                        <option>Artes</option>
+                        <option>Filosofia</option>
+                    </select>
+                    <label for="emailProfessor">E-mail de acesso</label>
+                    <input type="email" id="emailProfessor" autocomplete="email" required>
+                    <label for="senhaProfessor">Senha (mínimo de 8 caracteres)</label>
+                    <input type="password" id="senhaProfessor" minlength="8" autocomplete="new-password" required>
+                    <label for="confirmarSenhaProfessor">Confirme a senha</label>
+                    <input type="password" id="confirmarSenhaProfessor" minlength="8" autocomplete="new-password" required>
+                    <fieldset id="selecaoTurmaProfessor" class="selecao-turma-professor">
+                        <legend>Alunos da sua turma</legend>
+                        <div id="opcoesTurmaProfessor"></div>
+                    </fieldset>
+                    <button type="submit">Cadastrar professor</button>
+                    <p id="mensagemCadastroProfessor" class="mensagem-autenticacao" role="status" aria-live="polite"></p>
+                </form>
+            </article>
+        </section>
+
+        <section class="alunos-cadastrados" aria-labelledby="tituloAlunosCadastrados">
+            <div class="titulo-lista-alunos">
+                <div>
+                    <p class="rotulo-cadastro">TURMA</p>
+                    <h2 id="tituloAlunosCadastrados">Alunos cadastrados</h2>
+                </div>
+                <span class="selo-lista">Perfis</span>
+            </div>
+            <div id="listaAlunos" class="lista-alunos"></div>
+        </section>
+    </main>
+        <!-- MENSAGEM FINAL -->
+        <div class="mensagem">
+            😊 &nbsp;
+            Aprender pode ser divertido, simples
+            e acessível para todos! 💙
+        </div>
+
+    <script src="script.js"></script>
+    
+
+</body>
+</html>

@@ -1,0 +1,817 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body:not(.escuro),
+body:not(.escuro) * {
+    color: #000000 !important;
+}
+
+.card *,
+.card-progresso *,
+.atividade * {
+    color: #000000 !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #EAF6FF;
+    color: #172b4d;
+    transition: 0.3s;
+}
+
+
+/* HEADER */
+
+header {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background: #EAF6FF;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.logo:first-letter {
+    font-size: 40px;
+}
+
+.logo span span {
+    color: #2878e8;
+}
+
+
+/* MENU */
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172b4d;
+    font-weight: bold;
+    font-size: 17px;
+
+    padding: 12px 5px;
+
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.ativo {
+    color: #2878e8;
+    border-bottom: 3px solid #2878e8;
+}
+
+
+/* ACESSIBILIDADE */
+
+.acessibilidade {
+    display: flex;
+    gap: 8px;
+}
+
+.acessibilidade button {
+    border: none;
+    background: #f4f5f7;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.acessibilidade button:hover {
+    background: #dfe8ff;
+}
+
+
+/* INÍCIO */
+
+.inicio {
+    min-height: 480px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 60px 9%;
+
+    background: #fffaf1;
+}
+
+.texto {
+    max-width: 520px;
+}
+
+.texto h1 {
+    font-size: 52px;
+    line-height: 1.1;
+}
+
+.texto h1 span {
+    color: #3685e8;
+}
+
+.texto p {
+    margin-top: 25px;
+
+    font-size: 20px;
+    line-height: 1.6;
+
+    color: #53627a;
+}
+
+
+/* BOTÃO */
+
+.botao {
+    margin-top: 30px;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 15px 28px;
+
+    background: #2878e8;
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    background: #1765d0;
+}
+
+
+/* ILUSTRAÇÃO */
+
+.ilustracao {
+    width: 400px;
+    height: 300px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #dff1ff;
+
+    position: relative;
+}
+
+.ilustracao img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* CARDS */
+
+.titulo-materias {
+    padding: 20px 20px 0;
+    text-align: center;
+}
+
+.titulo-materias h2 {
+    font-size: 30px;
+}
+
+.titulo-materias p {
+    margin-top: 10px;
+    color: #53627a;
+}
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 25px;
+
+    padding: 40px 7%;
+}
+
+.card {
+    text-align: center;
+
+    padding: 35px 20px;
+
+    border-radius: 25px;
+
+    min-height: 270px;
+
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card .icone {
+    font-size: 45px;
+}
+
+.card h2 {
+    margin-top: 15px;
+}
+
+.card p {
+    margin-top: 15px;
+
+    line-height: 1.5;
+
+    color: #53627a;
+}
+
+.card span {
+    display: block;
+
+    margin-top: 20px;
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+
+/* CORES */
+
+.rosa {
+    background: #fff0f5;
+}
+
+.rosa h2,
+.rosa span {
+    color: #ef4b8b;
+}
+
+.verde {
+    background: #effbf2;
+}
+
+.verde h2,
+.verde span {
+    color: #20a952;
+}
+
+.roxo {
+    background: #f5f0ff;
+}
+
+.roxo h2,
+.roxo span {
+    color: #7041d8;
+}
+
+.amarelo {
+    background: #fff9e8;
+}
+
+.amarelo h2,
+.amarelo span {
+    color: #f1a500;
+}
+
+
+/* CADASTRO */
+
+.area-professor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 55px 6% 35px;
+}
+
+.area-professor > h1 {
+    font-size: 38px;
+    color: #172b4d;
+}
+
+.area-professor > p {
+    margin-top: 12px;
+    color: #53627a;
+    font-size: 18px;
+}
+
+.formulario {
+    max-width: 650px;
+    margin: 30px 0 45px;
+    padding: 28px;
+    border: 1px solid #e3ebf7;
+    border-radius: 16px;
+    background: #f8fbff;
+    box-shadow: 0 8px 24px rgba(23, 43, 77, 0.08);
+}
+
+.formulario h2,
+.area-professor > h2 {
+    margin-bottom: 20px;
+    color: #172b4d;
+}
+
+.formulario form {
+    display: grid;
+    gap: 14px;
+}
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbd8eb;
+    border-radius: 8px;
+    background: white;
+    color: #172b4d;
+    font: inherit;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+    outline: 3px solid rgba(40, 120, 232, 0.2);
+    border-color: #2878e8;
+}
+
+.formulario button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: #2878e8;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background: #1765d0;
+}
+
+.lista-alunos {
+    min-height: 60px;
+    padding: 16px;
+    border: 1px dashed #cbd8eb;
+    border-radius: 10px;
+    background: #fbfdff;
+}
+
+body.escuro .area-professor > h1,
+body.escuro .formulario h2,
+body.escuro .area-professor > h2 {
+    color: white;
+}
+
+body.escuro .area-professor > p {
+    color: #d5dbea;
+}
+
+body.escuro .formulario,
+body.escuro .lista-alunos {
+    border-color: #40506c;
+    background: #202a3d;
+}
+
+body.escuro .formulario input,
+body.escuro .formulario select {
+    border-color: #52627f;
+    background: #172033;
+    color: white;
+}
+
+
+/* MENSAGEM */
+
+.mensagem {
+    margin: 0 6% 30px;
+
+    padding: 18px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    background: #edf6ff;
+    color: #1565c0;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* MODO ESCURO */
+
+body.escuro {
+    background: #172033;
+    color: white;
+}
+
+body.escuro header {
+    background: #202a3d;
+}
+
+body.escuro nav a {
+    color: white;
+}
+
+body.escuro .inicio {
+    background: #202a3d;
+}
+
+body.escuro .texto p,
+body.escuro .card p,
+body.escuro .titulo-materias p {
+    color: #d5dbea;
+}
+
+body.escuro .mensagem {
+    color: #7dc8ff;
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 900px) {
+
+    header {
+        height: auto;
+        padding: 20px;
+
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .inicio {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .texto h1 {
+        font-size: 40px;
+    }
+
+    .ilustracao {
+        width: 280px;
+        height: 220px;
+        font-size: 100px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .texto h1 {
+        font-size: 34px;
+    }
+}
+
+.pagina-cadastro {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 42px 28px 56px;
+}
+
+.cabecalho-cadastro {
+    margin-bottom: 28px;
+    padding: 8px 0 18px;
+    border-bottom: 1px solid #d5e2df;
+}
+
+.rotulo-cadastro {
+    margin-bottom: 8px;
+    color: #16766e !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.cabecalho-cadastro h1 {
+    margin-bottom: 8px;
+    color: #174f59 !important;
+    font-size: 34px;
+}
+
+.cabecalho-cadastro > p:last-child {
+    color: #4c5b5e !important;
+    font-size: 16px;
+}
+
+.cadastro-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.bloco-cadastro {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #d7e3df;
+    border-top: 4px solid #168b83;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 5px 16px rgba(23, 79, 89, 0.07);
+}
+
+.cadastro-professor {
+    border-top-color: #d47748;
+}
+
+.titulo-bloco-cadastro {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.titulo-bloco-cadastro > span {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 6px;
+    background: #e8f3f1;
+    font-size: 22px;
+}
+
+.cadastro-professor .titulo-bloco-cadastro > span {
+    background: #f7eee9;
+}
+
+.titulo-bloco-cadastro h2 {
+    margin: 1px 0 5px;
+    color: #174f59 !important;
+    font-size: 20px;
+}
+
+.titulo-bloco-cadastro p {
+    color: #536267 !important;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bloco-cadastro form {
+    display: grid;
+    gap: 10px;
+}
+
+.bloco-cadastro form label {
+    margin-top: 3px;
+    color: #34494d !important;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.bloco-cadastro form input,
+.bloco-cadastro form select {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #c9d8d4;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #172b4d !important;
+    font: inherit;
+}
+
+.bloco-cadastro form input:focus,
+.bloco-cadastro form select:focus {
+    outline: 3px solid rgba(22, 139, 131, 0.18);
+    border-color: #168b83;
+}
+
+.bloco-cadastro form button {
+    min-height: 44px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 5px;
+    background: #16766e;
+    color: #ffffff !important;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cadastro-professor form button {
+    background: #a95335;
+}
+
+.selecao-turma-professor {
+    display: grid;
+    gap: 10px;
+    max-height: 230px;
+    overflow: auto;
+    margin: 4px 0;
+    padding: 12px;
+    border: 1px solid #dce5e3;
+    border-radius: 5px;
+}
+
+.selecao-turma-professor legend {
+    padding: 0 5px;
+    color: #536267;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.selecao-turma-professor > div {
+    display: grid;
+    gap: 10px;
+}
+
+.bloco-cadastro form .selecao-turma-professor label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.selecao-turma-professor input[type="checkbox"] {
+    width: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    accent-color: #168b83;
+}
+
+.bloco-cadastro form button:hover {
+    filter: brightness(0.9);
+}
+
+#mensagemCadastroProfessor {
+    min-height: 1.3em;
+    color: #16766e !important;
+}
+
+.alunos-cadastrados {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #d5e2df;
+}
+
+.titulo-lista-alunos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.titulo-lista-alunos h2 {
+    color: #174f59 !important;
+    font-size: 22px;
+}
+
+.selo-lista {
+    padding: 6px 10px;
+    border: 1px solid #c9d8d4;
+    border-radius: 4px;
+    color: #475a5b !important;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lista-alunos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.lista-alunos > p {
+    grid-column: 1 / -1;
+    padding: 16px;
+    border: 1px dashed #c9d8d4;
+    border-radius: 5px;
+    color: #536267 !important;
+}
+
+.lista-alunos .aluno-cadastrado {
+    padding: 15px;
+    border: 1px solid #d7e3df;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+.lista-alunos .aluno-cadastrado h3 {
+    margin-bottom: 8px;
+    color: #174f59 !important;
+    font-size: 17px;
+}
+
+.lista-alunos .aluno-cadastrado p {
+    margin-top: 5px;
+    color: #4c5b5e !important;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+body.escuro .cabecalho-cadastro,
+body.escuro .alunos-cadastrados {
+    border-color: #40506c;
+}
+
+body.escuro .cabecalho-cadastro h1,
+body.escuro .titulo-bloco-cadastro h2,
+body.escuro .titulo-lista-alunos h2 {
+    color: #b7e5dd !important;
+}
+
+body.escuro .cabecalho-cadastro > p:last-child,
+body.escuro .titulo-bloco-cadastro p,
+body.escuro .bloco-cadastro form label {
+    color: #d4dfdf !important;
+}
+
+body.escuro .bloco-cadastro,
+body.escuro .lista-alunos .aluno-cadastrado {
+    border-color: #40506c;
+    background: #202a3d;
+}
+
+body.escuro .selecao-turma-professor {
+    border-color: #52627f;
+}
+
+body.escuro .selecao-turma-professor legend,
+body.escuro .bloco-cadastro form .selecao-turma-professor label,
+body.escuro #opcoesTurmaProfessor p {
+    color: #d4dfdf !important;
+}
+
+body.escuro .bloco-cadastro form input,
+body.escuro .bloco-cadastro form select {
+    border-color: #52627f;
+    background: #172033;
+    color: #ffffff !important;
+}
+
+body.escuro .lista-alunos .aluno-cadastrado p,
+body.escuro .lista-alunos > p {
+    color: #d4dfdf !important;
+}
+
+@media (max-width: 760px) {
+    .pagina-cadastro {
+        padding: 28px 16px 40px;
+    }
+
+    .cadastro-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-cadastro h1 {
+        font-size: 29px;
+    }
+}

@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function perfil() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+    function ehProfessor() {
+      return signedIn() && perfil().tipo == 'professor';
+    }
+    function ehAluno() {
+      return signedIn() && perfil().tipo == 'aluno';
+    }
+    function vinculadoAoProfessor(alunoUID) {
+      return ehProfessor() &&
+        alunoUID in perfil().alunoUIDs;
+    }
+
+    match /usuarios/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || vinculadoAoProfessor(uid));
+      allow create: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.tipo in ['aluno', 'professor'];
+      allow update: if signedIn() && (
+        (request.auth.uid == uid && request.resource.data.tipo == resource.data.tipo)
+        || (ehProfessor() && uid in perfil().alunoUIDs)
+      );
+      allow delete: if false;
+    }
+
+    match /progresso/{alunoUID} {
+      allow read: if signedIn() && (request.auth.uid == alunoUID || vinculadoAoProfessor(alunoUID));
+      allow create, update: if signedIn() && request.auth.uid == alunoUID;
+    }
+
+    match /atividades/{atividadeID} {
+      allow read: if signedIn() && (
+        ehProfessor() && resource.data.professorUID == request.auth.uid ||
+        ehAluno() && (
+          resource.data.destinatarios.hasAny([request.auth.uid]) ||
+          resource.data.todosDaTurma == true
+        )
+      );
+      allow create: if ehProfessor() &&
+        request.resource.data.professorUID == request.auth.uid &&
+        request.resource.data.destinatarios is list &&
+        request.resource.data.ativa == true;
+      allow update, delete: if ehProfessor() &&
+        resource.data.professorUID == request.auth.uid;
+    }
+
+    match /respostas/{respostaID} {
+      allow read: if signedIn() && (
+        resource.data.alunoUID == request.auth.uid ||
+        vinculadoAoProfessor(resource.data.alunoUID)
+      );
+      allow create: if ehAluno() && request.resource.data.alunoUID == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /historico/{historicoID} {
+      allow read: if signedIn() && (
+        resource.data.alunoUID == request.auth.uid ||
+        vinculadoAoProfessor(resource.data.alunoUID)
+      );
+      allow create: if ehAluno() && request.resource.data.alunoUID == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}

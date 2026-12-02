@@ -1,0 +1,87 @@
+header {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: #eaf6ff;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.logo:first-letter {
+    font-size: 40px;
+}
+
+.logo span span {
+    color: #2878e8;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    padding: 12px 5px;
+    color: #172b4d;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.ativo {
+    color: #2878e8;
+    border-bottom: 3px solid #2878e8;
+}
+
+.acessibilidade {
+    display: flex;
+    gap: 8px;
+}
+
+.acessibilidade button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #f4f5f7;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.acessibilidade button:hover {
+    background: #dfe8ff;
+}
+
+body.escuro header {
+    background: #202a3d;
+}
+
+body.escuro nav a {
+    color: white;
+}
+
+@media (max-width: 900px) {
+    header {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}

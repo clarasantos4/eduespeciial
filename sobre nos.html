@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre nós | EduEspecial</title>
+    <link rel="stylesheet" href="stylem.css">
+    <style>
+        :root {
+            --azul-escuro: #163d9c;
+            --azul: #2f68f2;
+            --azul-claro: #dfeeff;
+            --roxo: #7b61ff;
+            --rosa: #ff8ecf;
+            --texto: #1e2a3a;
+            --cinza: #5f6f82;
+            --branco: #ffffff;
+            --sombra: rgba(23, 47, 109, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #ebf6ff 0%, #f5f8ff 100%);
+            color: var(--texto);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 60px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 8px 20px var(--sombra);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--azul-escuro);
+        }
+
+        .logo span span {
+            color: var(--azul);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 999px;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.ativo {
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+        }
+
+        .acessibilidade {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .acessibilidade button {
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: #eef4ff;
+            color: var(--azul-escuro);
+            box-shadow: 0 6px 14px rgba(31, 86, 209, 0.1);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 72px;
+        }
+
+        .sobre-banner {
+            background: linear-gradient(135deg, #e8f2ff 0%, #ffffff 75%);
+            border: 1px solid rgba(90, 125, 255, 0.14);
+            border-radius: 28px;
+            padding: 48px 32px;
+            box-shadow: 0 16px 32px var(--sombra);
+            text-align: center;
+        }
+
+        .rotulo {
+            margin: 0 0 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: var(--azul);
+        }
+
+        .sobre-banner h1 {
+            max-width: 780px;
+            margin: 0 auto 16px;
+            font-size: clamp(2.1rem, 4vw, 3.4rem);
+            line-height: 1.1;
+            color: var(--azul-escuro);
+        }
+
+        .sobre-banner p {
+            margin: 0 auto;
+            max-width: 720px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--cinza);
+        }
+
+        .secao {
+            margin-top: 48px;
+        }
+
+        .titulo-secao {
+            max-width: 680px;
+            margin: 0 auto 22px;
+            text-align: center;
+        }
+
+        .titulo-secao .rotulo {
+            margin-bottom: 8px;
+        }
+
+        .titulo-secao h2 {
+            margin: 0;
+            color: var(--azul-escuro);
+            font-size: clamp(1.7rem, 3vw, 2.25rem);
+        }
+
+        .titulo-secao > p:last-child {
+            margin: 10px 0 0;
+            color: var(--cinza);
+            line-height: 1.7;
+        }
+
+        .botoes {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .botao:hover {
+            transform: translateY(-2px);
+        }
+
+        .botao-principal {
+            background: linear-gradient(135deg, var(--azul), var(--roxo));
+            color: var(--branco);
+            box-shadow: 0 12px 24px rgba(79, 103, 255, 0.25);
+        }
+
+        .botao-secundario {
+            background: var(--branco);
+            color: var(--azul-escuro);
+            border: 1px solid rgba(31, 78, 196, 0.15);
+        }
+
+        .valores {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--branco);
+            border-radius: 18px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 24px rgba(26, 38, 67, 0.07);
+            border: 1px solid rgba(63, 92, 178, 0.08);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            color: var(--azul-escuro);
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            margin: 0;
+            line-height: 1.65;
+            color: var(--cinza);
+        }
+
+        .sobre-conteudo {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .bloco {
+            background: var(--branco);
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 12px 24px rgba(19, 29, 57, 0.06);
+            border: 1px solid rgba(63, 92, 178, 0.08);
+        }
+
+        .bloco h3 {
+            margin: 0 0 14px;
+            font-size: 1.45rem;
+            color: var(--azul-escuro);
+        }
+
+        .bloco p {
+            margin: 0;
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+
+        .bloco li {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+
+        .bloco ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .membros {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .membro {
+            background: var(--branco);
+            border-radius: 18px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid rgba(63, 92, 178, 0.08);
+            box-shadow: 0 12px 24px rgba(19, 29, 57, 0.05);
+        }
+
+        .membro-foto {
+            display: block;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(47, 104, 242, 0.12);
+            box-shadow: 0 8px 18px rgba(23, 47, 109, 0.12);
+        }
+
+        .membro h3 {
+            margin: 0 0 8px;
+            color: var(--azul-escuro);
+            font-size: 1.3rem;
+        }
+
+        .membro p {
+            margin: 0;
+            color: var(--cinza);
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-weight: 600;
+            color: var(--cinza);
+            border-top: 1px solid rgba(63, 92, 178, 0.1);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        @media (max-width: 760px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 18px 20px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .sobre-banner {
+                padding: 36px 22px;
+            }
+
+            .valores,
+            .membros {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .sobre-conteudo {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            main {
+                padding: 24px 16px 48px;
+            }
+
+            .valores,
+            .membros {
+                grid-template-columns: 1fr;
+            }
+
+            .bloco {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            ⭐ <span>Edu<span>Especial</span></span>
+        </div>
+
+        <nav>
+            <a href="modelotcc.html">Início</a>
+            <a href="botão%20atividade.html">Atividades</a>
+            <a href="botao%20progresso.html">Progresso</a>
+            <a href="professor.html">Professor</a>
+            <a href="cadastro.html">Cadastro</a>
+            <a href="sobre nos.html" class="ativo">Sobre nós</a>
+        </nav>
+
+        <div class="acessibilidade">
+            <button id="tema" aria-label="Alternar tema">🌙</button>
+            <button id="aumentar" aria-label="Aumentar fonte">A+</button>
+            <button id="diminuir" aria-label="Diminuir fonte">A-</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="sobre-banner">
+            <p class="rotulo">Sobre o projeto</p>
+            <h1>Educação inclusiva, acessível e no ritmo de cada estudante.</h1>
+            <p>
+                O EduEspecial reúne atividades educativas e ferramentas de acompanhamento para apoiar
+                estudantes e professores em uma experiência de aprendizagem acolhedora.
+            </p>
+
+            <div class="botoes">
+                <a href="modelotcc.html" class="botao botao-principal">Voltar ao início</a>
+                <a href="cadastro.html" class="botao botao-secundario">Fazer cadastro</a>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="tituloValores">
+            <div class="titulo-secao">
+                <p class="rotulo">Nossos valores</p>
+                <h2 id="tituloValores">O que orienta o EduEspecial</h2>
+            </div>
+            <div class="valores">
+                <article class="card">
+                    <h3>Acolhimento</h3>
+                    <p>Valorizamos o bem-estar e o sentimento de pertencimento de cada estudante.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Aprendizagem</h3>
+                    <p>Estimulamos o interesse, a autonomia e o desenvolvimento no próprio ritmo.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Inclusão</h3>
+                    <p>Buscamos oferecer um ambiente acessível, respeitoso e aberto a todos.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Parceria</h3>
+                    <p>Apoiamos a colaboração entre estudantes e professores durante a aprendizagem.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="tituloProjeto">
+            <div class="titulo-secao">
+                <p class="rotulo">O projeto</p>
+                <h2 id="tituloProjeto">Nosso propósito e funcionamento</h2>
+                <p>Conheça a proposta e os recursos disponíveis na plataforma.</p>
+            </div>
+            <div class="sobre-conteudo">
+                <article class="bloco">
+                    <h3>Nosso propósito</h3>
+                    <p>
+                        O EduEspecial busca tornar a aprendizagem mais acessível e estimulante, oferecendo
+                        recursos que respeitam diferentes necessidades e potencialidades.
+                    </p>
+                </article>
+
+                <article class="bloco">
+                    <h3>Como funciona</h3>
+                    <ul>
+                        <li>Estudantes realizam atividades educativas de forma simples e organizada.</li>
+                        <li>Professores podem acompanhar o progresso da turma.</li>
+                        <li>Os recursos incentivam a acessibilidade e a participação.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="tituloEquipe">
+            <div class="titulo-secao">
+                <p class="rotulo">Quem desenvolve</p>
+                <h2 id="tituloEquipe">Equipe do projeto</h2>
+            </div>
+            <div class="membros">
+                <article class="membro">
+                    <img class="membro-foto" src="foto eu.jpg - Copia.jpeg" alt="Foto de Ana Clara dos Santos Faria" loading="lazy">
+                    <h3>Ana Clara dos Santos Faria</h3>
+                    <p>Ideação e desenvolvimento do projeto, com foco em experiência e acessibilidade.</p>
+                </article>
+
+                <article class="membro">
+                    <img class="membro-foto" src="foto bruno.jpg.jpeg" alt="Foto de Bruno Ribeiro da Silva" loading="lazy">
+                    <h3>Bruno Ribeiro da Silva</h3>
+                    <p>Responsável pela criação de atividades e pela experiência de aprendizagem.</p>
+                </article>
+
+            
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        EduEspecial • Educação acessível para todos
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduEspecial</title> 
+
+    <link rel="stylesheet" href="novo.css">
+    <link rel="stylesheet" href="cabecalho.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">
+            ⭐ <span>Edu<span>Especial</span></span>
+        </div>
+
+        <nav>
+            <a href="modelotcc.html"> Início</a>
+            <a href="botão atividade.html" class="ativo"> Atividades</a>
+            <a href="botao progresso.html"> Progresso</a>
+            <a href="professor.html"> Professor</a>
+            <a href="cadastro.html"> Cadastro</a>
+            <a href="sobre nos.html"> Sobre nós</a>
+        </nav>
+
+        <div class="acessibilidade">
+            <button id="tema">🌙</button>
+            <button id="aumentar">A+</button>
+            <button id="diminuir">A-</button>
+        </div>
+    </header>
+
+      
+    <main>
+        <section id="atividades" class="atividades atividades-pagina">
+            <div class="cabecalho-atividades">
+                <div>
+                    <p class="rotulo-atividades">UM PASSO DE CADA VEZ</p>
+                    <h1>Qual vai ser seu próximo desafio?</h1>
+                    <p>Explore uma matéria ou veja a tarefa que seu professor preparou para você.</p>
+                </div>
+                <div class="arte-cabecalho-atividades" aria-hidden="true">
+                    <img class="imagem-cabecalho-atividades" src="logo.jpg.png" alt="">
+                    <span class="selo-cabecalho-atividades">9 áreas para explorar</span>
+                    <span class="numero-cabecalho-atividades">APRENDER<br>EM MOVIMENTO</span>
+                </div>
+            </div>
+
+            <section class="acesso-aluno-secao" aria-label="Perfil do aluno">
+                <div id="acessoAluno" class="acesso-aluno"></div>
+            </section>
+
+            <section class="secao-atividades-prontas" aria-labelledby="tituloAtividadesProntas">
+                <div class="titulo-secao-atividades">
+                    <div>
+                        <p class="rotulo-atividades">PRÁTICA</p>
+                        <h2 id="tituloAtividadesProntas">Atividades por matéria</h2>
+                    </div>
+                    <p>Escolha uma área para começar.</p>
+                </div>
+
+                <div class="cards-atividades">
+                    <article class="atividade atividade-matematica">
+                        <span class="etiqueta-materia">NÚMEROS E OPERAÇÕES</span>
+                        <h3>🔢 Matemática</h3>
+                        <p>Resolva contas e desafios matemáticos.</p>
+                        <a class="botao" href="atividade.html?atividade=matematica">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-portugues">
+                        <span class="etiqueta-materia">LEITURA E LINGUAGEM</span>
+                        <h3>📖 Português</h3>
+                        <p>Pratique leitura, interpretação e gramática.</p>
+                        <a class="botao" href="atividade.html?atividade=portugues">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-ciencias">
+                        <span class="etiqueta-materia">NATUREZA E SAÚDE</span>
+                        <h3>🔬 Ciências</h3>
+                        <p>Explore a natureza e o corpo humano.</p>
+                        <a class="botao" href="atividade.html?atividade=ciencias">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-geografia">
+                        <span class="etiqueta-materia">LUGARES E MAPAS</span>
+                        <h3>🌎 Geografia</h3>
+                        <p>Conheça paisagens, mapas e o planeta.</p>
+                        <a class="botao" href="atividade.html?atividade=geografia">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-raciocinio">
+                        <span class="etiqueta-materia">LÓGICA E PADRÕES</span>
+                        <h3>🧠 Raciocínio</h3>
+                        <p>Resolva desafios de pensamento lógico.</p>
+                        <a class="botao" href="atividade.html?atividade=raciocinio">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-criatividade">
+                        <span class="etiqueta-materia">IMAGINAÇÃO E ARTE</span>
+                        <h3>🎨 Criatividade</h3>
+                        <p>Experimente ideias e atividades criativas.</p>
+                        <a class="botao" href="atividade.html?atividade=criatividade">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-ingles">
+                        <span class="etiqueta-materia">PALAVRAS E VOCABULÁRIO</span>
+                        <h3>🌐 Inglês</h3>
+                        <p>Aprenda palavras e expressões em inglês.</p>
+                        <a class="botao" href="atividade.html?atividade=ingles">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-historia">
+                        <span class="etiqueta-materia">TEMPO E MEMÓRIA</span>
+                        <h3>🏛️ História</h3>
+                        <p>Conheça acontecimentos e personagens do passado.</p>
+                        <a class="botao" href="atividade.html?atividade=historia">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-artes">
+                        <span class="etiqueta-materia">CORES E EXPRESSÃO</span>
+                        <h3>🖌️ Artes</h3>
+                        <p>Explore cores, formas e diferentes materiais.</p>
+                        <a class="botao" href="atividade.html?atividade=artes">Começar</a>
+                    </article>
+
+                    <article class="atividade atividade-filosofia" data-atividade-ensino-medio hidden>
+                        <span class="etiqueta-materia">IDEIAS E PENSAMENTO</span>
+                        <h3>💭 Filosofia</h3>
+                        <p>Reflita sobre ética, conhecimento e diferentes pontos de vista.</p>
+                        <a class="botao" href="atividade.html?atividade=filosofia">Começar</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="atividadesProfessor" class="atividades-professor" aria-live="polite"></section>
+        </section>
+
+        <!-- MENSAGEM FINAL -->
+        <div class="mensagem">
+            😊 &nbsp;
+            Aprender pode ser divertido, simples
+            e acessível para todos! 💙
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

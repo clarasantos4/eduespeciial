@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduEspecial</title>
+     <script src="script.js"></script>
+
+    <link rel="stylesheet" href="novo.css">
+    <link rel="stylesheet" href="cabecalho.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">
+            ⭐ <span>Edu<span>Especial</span></span>
+        </div>
+
+        <nav>
+             <nav>
+            <a href="modelotcc.html" class="ativo">🏠 Início</a>
+            <a href="botão atividade.html">🧩 Atividades</a>
+            <a href="botao progresso.html">📊 Progresso</a>
+            <a href="botao profesor.html">👨‍🏫 Professor</a>
+        </nav>
+        </nav>
+
+        <div class="acessibilidade">
+            <button id="tema">🌙</button>
+            <button id="aumentar">A+</button>
+            <button id="diminuir">A-</button>
+        </div>
+    </header>
+      <section class="progresso">
+
+    <h1>📊 Meu Progresso</h1>
+    <p>Olá! 👋 Veja como está seu desempenho.</p>
+
+    <div class="cards-progresso">
+
+        <div class="card-progresso">
+            <span>📈</span>
+            <h2 id="progressoGeral">0%</h2>
+            <p>Progresso geral</p>
+        </div>
+
+        <div class="card-progresso">
+            <span>📝</span>
+            <h2 id="atividadesConcluidas">0</h2>
+            <p>Atividades concluídas</p>
+        </div>
+
+        <div class="card-progresso">
+            <span>⭐</span>
+            <h2 id="pontos">0</h2>
+            <p>Pontos</p>
+        </div>
+
+    </div>
+
+    <div class="nivel">
+        <h2>🏆 Nível 4</h2>
+
+        <div class="barra">
+            <div id="barraGeral" class="barra-preenchida" style="width: 0%;"></div>
+        </div>
+
+        <p id="percentualGeral">0% concluído</p>
+    </div>
+
+    <div class="materias">
+
+        <h2>📚 Progresso por área</h2>
+
+        <div class="materia">
+            <p>Matemática <strong id="percentual-matematica">0%</strong></p>
+            <div class="barra">
+                <div id="barra-matematica" class="barra-preenchida" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="materia">
+            <p>Português <strong id="percentual-portugues">0%</strong></p>
+            <div class="barra">
+                <div id="barra-portugues" class="barra-preenchida" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="materia">
+            <p>Ciências <strong id="percentual-ciencias">0%</strong></p>
+            <div class="barra">
+                <div id="barra-ciencias" class="barra-preenchida" style="width: 0%;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="meta">
+        <h2>🎯 Meta semanal</h2>
+        <p id="metaTexto">Você acertou 0 de 0 questões!</p>
+    </div>
+
+</section>
+    <div id="baloes" class="baloes" aria-hidden="true"></div>
+    <!-- MENSAGEM FINAL -->
+        <div class="mensagem">
+            😊 &nbsp;
+            Aprender pode ser divertido, simples
+            e acessível para todos! 💙
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
